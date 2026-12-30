@@ -2483,7 +2483,9 @@ async function markdownToComposer() {
   const head = T('表格 ' + baseName(), 'Table ' + baseName()) + (cut ? T('（前 ' + MD_CAP + ' / ' + state.viewIdx.length + ' 行）', ' (first ' + MD_CAP + ' of ' + state.viewIdx.length + ' rows)') : '') + ':\n\n';
   try {
     if (typeof space.ui.fillComposer !== 'function') throw new Error(T('这个版本的 Mira 不支持', 'not supported by this Mira'));
-    await space.ui.fillComposer(head + md + '\n', { mode: 'append' });
+    const r = await space.ui.fillComposer(head + md + '\n', { mode: 'append' });
+    // Mira 0.0.941+ answers { ok: false, code } when nothing was filled in; older versions answer nothing.
+    if (r && r.ok === false) throw Object.assign(new Error(T('请先打开一个会话或聊天', 'open a session or chat first')), { code: r.code });
     toast(T('已填入输入框：' + rows.length + ' 行', 'Composer filled: ' + rows.length + ' rows') + (cut ? T('（已截断）', ' (cut)') : ''));
   } catch (e) {
     const code = e && e.code;
