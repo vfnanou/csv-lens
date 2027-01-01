@@ -235,6 +235,103 @@
   .progress i { display: block; height: 100%; width: 0; background: var(--primary, #2a58c0); transition: width .15s; }
   body.is-empty main, body.is-loading main { display: none; }
 
+  /* ---- top-right filter button ---- */
+  .top-acts { display: flex; align-items: center; gap: 6px; padding-bottom: 6px; margin-left: auto; }
+  .btn .badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 5px; border-radius: 99px;
+    font-size: 10.5px; font-weight: 600; background: var(--primary, #2a58c0); color: var(--primary-foreground, #fff); }
+  .btn svg.ic { width: 13px; height: 13px; flex: none; }
+  .btn.on { border-color: color-mix(in srgb, var(--primary, #2a58c0) 55%, transparent); color: var(--primary, #2a58c0); }
+
+  /* ---- condition filter bar (chips) ---- */
+  .fbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 7px 14px; border-bottom: 1px solid var(--border, #e5e5e5);
+    background: color-mix(in srgb, var(--primary, #2a58c0) 4%, var(--background, #fff)); font-size: 12px; }
+  .fbar[hidden] { display: none; }
+  .fbar .f-lab { color: var(--muted-foreground, #777); display: inline-flex; align-items: center; gap: 4px; }
+  .fbar .f-lab svg { width: 12px; height: 12px; }
+  .fbar .f-count { color: var(--muted-foreground, #777); margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .chip { display: inline-flex; align-items: stretch; max-width: 100%; border-radius: 99px; overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--primary, #2a58c0) 35%, var(--border, #ddd));
+    background: var(--background, #fff); }
+  .chip-main { appearance: none; border: 0; background: transparent; cursor: pointer; padding: 3px 4px 3px 10px; font-size: 12px; line-height: 18px;
+    min-width: 0; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--foreground, #111); }
+  .chip-main b { font-weight: 600; }
+  .chip-main .op { color: var(--primary, #2a58c0); font-weight: 600; padding: 0 3px; }
+  .chip-x { appearance: none; border: 0; background: transparent; cursor: pointer; padding: 0 9px 0 5px; color: var(--muted-foreground, #888); font-size: 14px; line-height: 1; }
+  .chip-x:hover { color: var(--destructive, #b93636); }
+  .chip-main:hover { background: color-mix(in srgb, var(--primary, #2a58c0) 7%, transparent); }
+  .chip.bad { border-style: dashed; opacity: .7; }
+  .mode-btn { appearance: none; cursor: pointer; font-size: 11.5px; height: 24px; padding: 0 9px; border-radius: 99px;
+    border: 1px solid var(--border, #ddd); background: var(--card, #fafafa); color: var(--foreground, #111); }
+  .mode-btn:hover { border-color: color-mix(in srgb, var(--foreground, #111) 35%, transparent); }
+  .mode-btn b { color: var(--primary, #2a58c0); }
+  .link-btn { appearance: none; border: 0; background: transparent; cursor: pointer; color: var(--primary, #2a58c0); font-size: 12px; padding: 3px 6px; border-radius: 6px; }
+  .link-btn:hover { background: color-mix(in srgb, var(--primary, #2a58c0) 9%, transparent); }
+  .link-btn.muted { color: var(--muted-foreground, #777); }
+
+  /* ---- filter editor (inside #menu) ---- */
+  .menu.fpanel { width: min(340px, 94vw); max-width: min(340px, 94vw); max-height: min(560px, 90vh); padding: 12px; }
+  .fp-title { font-weight: 600; font-size: 13px; margin-bottom: 10px; }
+  .fp-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .fp-row select, .fp-row input[type=text] { flex: 1 1 0; min-width: 0; max-width: none; }
+  .fp-row input[type=text], .fp-search { font: inherit; font-size: 12.5px; height: 30px; padding: 0 9px; border-radius: 7px; border: 1px solid var(--input, #d4d4d4);
+    background: var(--background, #fff); color: var(--foreground, #111); }
+  .fp-row .and { color: var(--muted-foreground, #777); font-size: 12px; flex: none; }
+  .fp-hint { color: var(--muted-foreground, #777); font-size: 11.5px; margin: -2px 0 8px; }
+  .fp-list { border: 1px solid var(--border, #e5e5e5); border-radius: 8px; max-height: 210px; overflow: auto; padding: 3px; margin-bottom: 6px; }
+  .fp-list label { display: flex; align-items: center; gap: 7px; padding: 3px 6px; border-radius: 5px; cursor: pointer; font-size: 12.5px; }
+  .fp-list label:hover { background: var(--muted, rgba(0,0,0,.04)); }
+  .fp-list label span.v { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fp-list label span.n { color: var(--muted-foreground, #999); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .fp-list input { accent-color: var(--primary, #2a58c0); margin: 0; }
+  .fp-list .fp-more { color: var(--muted-foreground, #999); font-size: 11.5px; padding: 4px 6px; }
+  .fp-search { width: 100%; margin-bottom: 6px; }
+  .fp-listacts { display: flex; gap: 4px; margin-bottom: 4px; align-items: center; }
+  .fp-listacts .cnt { margin-left: auto; color: var(--muted-foreground, #888); font-size: 11.5px; }
+  .fp-acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+  .fp-acts .left { margin-right: auto; }
+
+  /* ---- pivot ---- */
+  .pv-bar { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; padding: 8px 14px; }
+  .pv-bar .spacer { flex: 1; }
+  .pv-field { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .pv-field select { max-width: 160px; }
+  .pv-meas { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--input, #d4d4d4); border-radius: 7px; overflow: hidden; background: var(--background, #fff); }
+  .pv-meas select { border: 0; border-radius: 0; height: 28px; max-width: 130px; }
+  .pv-meas select + select { border-left: 1px solid var(--border, #e5e5e5); }
+  .pv-meas .icon-btn { align-self: stretch; border-radius: 0; padding: 0 8px; }
+  #pv-wrap { flex: 1; min-height: 0; overflow: auto; border-top: 1px solid var(--border, #e5e5e5); }
+  .pv-note { color: var(--muted-foreground, #777); font-size: 12px; padding: 6px 14px 0; }
+  .pv-note:empty { display: none; }
+  table.pv { border-collapse: separate; border-spacing: 0; font-size: 12.5px; width: auto; }
+  .pv td.v, .pv thead th { min-width: 88px; }
+  .pv th.lab, .pv td.lab { min-width: 96px; }
+  .pv th, .pv td { padding: 5px 10px; white-space: nowrap; border-bottom: 1px solid var(--border, #eee); max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+  .pv thead th { position: sticky; z-index: 2; background: var(--card, #fafafa); font-weight: 600; text-align: right; box-shadow: inset 0 -1px 0 var(--border, #ddd); border-bottom: 0; }
+  .pv thead tr:first-child th { top: 0; }
+  .pv thead tr.h2 th { top: var(--pv-h1, 29px); font-weight: 500; color: var(--muted-foreground, #666); font-size: 11.5px; }
+  .pv thead th.lab { text-align: left; }
+  .pv thead th.grp { text-align: center; box-shadow: inset 0 -1px 0 var(--border, #ddd), inset 1px 0 0 var(--border, #e5e5e5); }
+  .pv thead th.sortable { cursor: pointer; user-select: none; }
+  .pv thead th.sortable:hover { color: var(--primary, #2a58c0); }
+  .pv thead th .sort-mark { color: var(--primary, #2a58c0); font-size: 10px; margin-left: 4px; }
+  .pv td { text-align: right; font-variant-numeric: tabular-nums; }
+  .pv td.lab { text-align: left; font-variant-numeric: normal; }
+  .pv td.lab.cont { color: transparent; }
+  .pv .stick { position: sticky; left: 0; z-index: 1; background: var(--background, #fff); }
+  .pv thead .stick { z-index: 3; background: var(--card, #fafafa); }
+  .pv td.tot, .pv th.tot { background: color-mix(in srgb, var(--foreground, #111) 3.5%, var(--background, #fff)); font-weight: 600; }
+  .pv thead th.tot { background: color-mix(in srgb, var(--foreground, #111) 5%, var(--card, #fafafa)); }
+  .pv tr.sub td { background: color-mix(in srgb, var(--foreground, #111) 2.5%, var(--background, #fff)); font-weight: 600; }
+  .pv tr.sub td.lab { color: var(--muted-foreground, #666); }
+  .pv tr.grand td { background: color-mix(in srgb, var(--primary, #2a58c0) 7%, var(--background, #fff)); font-weight: 700; border-top: 1px solid var(--border, #ddd); position: sticky; bottom: 0; z-index: 1; }
+  .pv tr.grand td.stick { z-index: 2; }
+  .pv tbody tr:not(.grand):hover td { background: color-mix(in srgb, var(--primary, #2a58c0) 6%, var(--background, #fff)); }
+  .pv td.v { cursor: zoom-in; }
+  .pv td.v:focus-visible { outline: 2px solid var(--primary, #2a58c0); outline-offset: -2px; }
+  .pv td.blank { color: var(--muted-foreground, #bbb); }
+  .pv-empty { padding: 36px 16px; text-align: center; color: var(--muted-foreground, #777); }
+  .pv-empty .btn { margin-top: 10px; }
+
   @media (max-width: 560px) {
     .topbar { padding: 8px 10px 0; }
     .toolbar { padding: 8px 10px; gap: 6px; }
@@ -245,6 +342,11 @@
     .statusbar .sb-hint { display: none; }
     .tab { padding: 6px 10px 8px; }
     select { max-width: 140px; }
+    .fbar, .pv-bar { padding-left: 10px; padding-right: 10px; }
+    .pv-field select { max-width: 120px; }
+    .pv-meas select { max-width: 96px; }
+    .top-acts { padding-bottom: 5px; }
+    .fbar .f-count { margin-left: 0; width: 100%; }
   }
 </style>
 </head>
@@ -257,15 +359,21 @@
     </div>
     <nav class="tabs" role="tablist">
       <button class="tab" id="tab-btn-table" data-tab="table" role="tab"></button>
+      <button class="tab" id="tab-btn-pivot" data-tab="pivot" role="tab"></button>
       <button class="tab" id="tab-btn-chart" data-tab="chart" role="tab"></button>
       <button class="tab" id="tab-btn-stats" data-tab="stats" role="tab"></button>
     </nav>
+    <div class="top-acts">
+      <button id="btn-filter" class="btn small" aria-haspopup="dialog"></button>
+    </div>
   </header>
 
   <div id="banner" class="banner" hidden role="status">
     <span class="grow" id="banner-text"></span>
     <span class="acts" id="banner-acts"></span>
   </div>
+
+  <div id="fbar" class="fbar" hidden role="region"></div>
 
   <main>
     <section id="pane-table" class="pane">
@@ -332,11 +440,27 @@
         </label>
         <span class="spacer"></span>
         <span id="chart-note" class="info"></span>
+        <button id="btn-chart-export" class="btn"></button>
       </div>
       <div id="chart-wrap">
         <svg id="chart-svg" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
         <div id="chart-legend" class="legend"></div>
       </div>
+    </section>
+
+    <section id="pane-pivot" class="pane" hidden>
+      <div class="pv-bar" id="pv-bar">
+        <span class="pv-field"><span class="ctl-label" id="pv-lbl-rows"></span><select id="pv-r1"></select><select id="pv-r2"></select></span>
+        <span class="pv-field"><span class="ctl-label" id="pv-lbl-col"></span><select id="pv-col"></select></span>
+        <span class="pv-field" id="pv-meas-box"><span class="ctl-label" id="pv-lbl-val"></span></span>
+        <span class="spacer"></span>
+        <span class="group">
+          <button id="pv-copy" class="btn"></button>
+          <button id="pv-md" class="btn"></button>
+        </span>
+      </div>
+      <div class="pv-note" id="pv-note"></div>
+      <div id="pv-wrap"></div>
     </section>
 
     <section id="pane-stats" class="pane" hidden>
@@ -744,7 +868,328 @@ const CORE = (function () {
     }).join('\t');
   }
 
+
+  // ---- dates (so > < between work on date-like text) ----
+  const DATE_RE = /^(\d{4})[-/.\u5e74](\d{1,2})[-/.\u6708](\d{1,2})\u65e5?(?:[ T]+(\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?)?\s*(?:Z|[+-]\d{2}:?\d{2})?$/;
+  function parseDateish(raw) {
+    const s = raw === undefined || raw === null ? '' : String(raw).trim();
+    if (s.length < 8) return NaN;
+    const m = DATE_RE.exec(s);
+    if (!m) return NaN;
+    const mo = +m[2], d = +m[3];
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return NaN;
+    return Date.UTC(+m[1], mo - 1, d, +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+  }
+
+  function normKey(v) { return (v === undefined || v === null ? '' : String(v)).trim().toLowerCase(); }
+  function blankVal(v) { return v === undefined || v === null || String(v).trim() === ''; }
+
+  // Condition filters. f: { ci, op, v, v2, list }. ctx: { rows, num(c) ->
+  // Float64Array of parsed numbers (NaN = not a number), date(c) -> same for
+  // dates, coll: Intl.Collator }. Returns ri -> bool, or null when the
+  // condition is incomplete (it then filters nothing out).
+  const FILTER_OPS = ['eq', 'ne', 'contains', 'ncontains', 'gt', 'ge', 'lt', 'le', 'between', 'in', 'nin', 'empty', 'notempty'];
+  function filterNeeds(op) {
+    if (op === 'empty' || op === 'notempty') return 0;
+    if (op === 'in' || op === 'nin') return 'list';
+    if (op === 'between') return 2;
+    return 1;
+  }
+  function filterComplete(f) {
+    const need = filterNeeds(f.op);
+    if (need === 0) return true;
+    if (need === 'list') return !!(f.list && f.list.length);
+    if (need === 2) return !blankVal(f.v) || !blankVal(f.v2);
+    if (f.op === 'eq' || f.op === 'ne') return f.v !== undefined && f.v !== null; // "= (blank)" is allowed
+    return !blankVal(f.v);
+  }
+  function compileFilter(f, ctx) {
+    const c = f.ci, rows = ctx.rows;
+    if (!(c >= 0) || FILTER_OPS.indexOf(f.op) < 0 || !filterComplete(f)) return null;
+    const str = function (ri) { const v = rows[ri][c]; return v === undefined || v === null ? '' : String(v); };
+    switch (f.op) {
+      case 'empty': return function (ri) { return str(ri).trim() === ''; };
+      case 'notempty': return function (ri) { return str(ri).trim() !== ''; };
+      case 'contains': case 'ncontains': {
+        const q = String(f.v).toLowerCase(), neg = f.op === 'ncontains';
+        return function (ri) { return (str(ri).toLowerCase().indexOf(q) >= 0) !== neg; };
+      }
+      case 'in': case 'nin': {
+        const set = new Set(f.list.map(normKey)), neg = f.op === 'nin';
+        return function (ri) { return set.has(normKey(rows[ri][c])) !== neg; };
+      }
+      case 'eq': case 'ne': {
+        const neg = f.op === 'ne', q = normKey(f.v), x = parseNumber(f.v);
+        if (!Number.isNaN(x)) {
+          const num = ctx.num(c);
+          return function (ri) { const n = num[ri]; return (Number.isNaN(n) ? normKey(rows[ri][c]) === q : n === x) !== neg; };
+        }
+        return function (ri) { return (normKey(rows[ri][c]) === q) !== neg; };
+      }
+    }
+    // gt ge lt le between: numbers when every bound is a number, dates when
+    // every bound is a date, otherwise text order. Blank cells never match.
+    let op = f.op, bounds = [f.v];
+    if (op === 'between') {
+      if (blankVal(f.v)) { op = 'le'; bounds = [f.v2]; }
+      else if (blankVal(f.v2)) { op = 'ge'; bounds = [f.v]; }
+      else bounds = [f.v, f.v2];
+    }
+    bounds = bounds.map(function (b) { return String(b).trim(); });
+    let key, bv, cmp;
+    const nums = bounds.map(parseNumber);
+    const dates = bounds.map(parseDateish);
+    if (nums.every(function (n) { return !Number.isNaN(n); })) {
+      const arr = ctx.num(c); key = function (ri) { return arr[ri]; }; bv = nums;
+      cmp = function (a, b) { return a - b; };
+    } else if (dates.every(function (n) { return !Number.isNaN(n); })) {
+      const arr = ctx.date(c); key = function (ri) { return arr[ri]; }; bv = dates;
+      cmp = function (a, b) { return a - b; };
+    } else {
+      const coll = ctx.coll;
+      key = function (ri) { const s = str(ri).trim(); return s === '' ? NaN : s; }; bv = bounds;
+      cmp = function (a, b) { return coll.compare(a, b); };
+    }
+    if (bv.length === 2 && cmp(bv[0], bv[1]) > 0) bv = [bv[1], bv[0]];
+    const lo = bv[0], hi = bv[1];
+    return function (ri) {
+      const k = key(ri);
+      if (typeof k === 'number' && Number.isNaN(k)) return false;
+      const d = cmp(k, lo);
+      switch (op) {
+        case 'gt': return d > 0;
+        case 'ge': return d >= 0;
+        case 'lt': return d < 0;
+        case 'le': return d <= 0;
+        default: return d >= 0 && cmp(k, hi) <= 0;
+      }
+    };
+  }
+
+  // ---- pivot ----
+  // cfg: { rows: [c1, c2?], col: c | -1, measures: [{ agg, col }], maxCols }
+  // agg: count (col -1 = rows, else non-empty values) | sum | avg | min | max | distinct
+  // idx: the row indices to use. num(c): Float64Array of parsed numbers.
+  function pivot(rows, idx, cfg, num, coll) {
+    const rc = cfg.rows.filter(function (c) { return c >= 0; }).slice(0, 2);
+    const two = rc.length === 2;
+    const cc = cfg.col >= 0 ? cfg.col : -1;
+    const split = cc >= 0;
+    const meas = cfg.measures.slice(0, 4);
+    const N = idx.length;
+    const maxCols = cfg.maxCols || 40;
+    const cellStrT = function (v) { return v === undefined || v === null ? '' : String(v).trim(); };
+    // pass 1: keys
+    const leafOf = new Int32Array(N), rawColOf = split ? new Int32Array(N) : null;
+    const leafMap = new Map(), leafKeys = [], leafGroup = [];
+    const grpMap = new Map(), grpKeys = [];
+    const colMap = new Map(), colKeysRaw = [], colCount = [];
+    const c1 = rc[0], c2 = two ? rc[1] : -1;
+    for (let k = 0; k < N; k++) {
+      const r = rows[idx[k]];
+      const k1 = cellStrT(r[c1]);
+      let key = k1, k2 = '';
+      if (two) { k2 = cellStrT(r[c2]); key = k1 + '\u0001' + k2; }
+      let li = leafMap.get(key);
+      if (li === undefined) {
+        li = leafKeys.length; leafMap.set(key, li); leafKeys.push(two ? [k1, k2] : [k1]);
+        if (two) {
+          let g = grpMap.get(k1);
+          if (g === undefined) { g = grpKeys.length; grpMap.set(k1, g); grpKeys.push(k1); }
+          leafGroup.push(g);
+        } else leafGroup.push(0);
+      }
+      leafOf[k] = li;
+      if (split) {
+        const kc = cellStrT(r[cc]);
+        let ci = colMap.get(kc);
+        if (ci === undefined) { ci = colKeysRaw.length; colMap.set(kc, ci); colKeysRaw.push(kc); colCount.push(0); }
+        colCount[ci]++;
+        rawColOf[k] = ci;
+      }
+    }
+    // columns: the most frequent maxCols values, in natural order; the rest in one "other" column
+    let colKeys = [], colRemap = null, other = false, nC = 0;
+    if (split) {
+      let keep = colKeysRaw.map(function (_, i) { return i; });
+      if (keep.length > maxCols) {
+        keep.sort(function (a, b) { return colCount[b] - colCount[a] || a - b; });
+        keep = keep.slice(0, maxCols); other = true;
+      }
+      keep.sort(function (a, b) { return naturalCmp(colKeysRaw[a], colKeysRaw[b], coll); });
+      colRemap = new Int32Array(colKeysRaw.length).fill(keep.length);
+      keep.forEach(function (raw, i) { colRemap[raw] = i; });
+      colKeys = keep.map(function (raw) { return colKeysRaw[raw]; });
+      nC = keep.length + (other ? 1 : 0);
+    }
+    const L = leafKeys.length, G = two ? grpKeys.length : 0;
+    const E = L + G + 1, grandEnt = L + G;
+    const W = split ? nC + 1 : 1, totCol = split ? nC : 0;
+    const cells = E * W;
+    const dense = cells <= 1500000;
+    const cap = dense ? cells : Math.min(cells, N * (split ? 6 : 3) + 8);
+    const slotOf = dense ? null : new Map();
+    let nSlots = 0;
+    const slot = function (i) {
+      if (dense) return i;
+      let s = slotOf.get(i);
+      if (s === undefined) { s = nSlots++; slotOf.set(i, s); }
+      return s;
+    };
+    const rowCnt = new Int32Array(cap);
+    const acc = meas.map(function (m) {
+      const a = { agg: m.agg, col: m.col };
+      if (m.agg === 'count') { if (m.col >= 0) a.n = new Int32Array(cap); }
+      else if (m.agg === 'distinct') a.sets = new Array(cap);
+      else {
+        a.n = new Int32Array(cap);
+        if (m.agg === 'sum' || m.agg === 'avg') a.sum = new Float64Array(cap);
+        if (m.agg === 'min') a.mm = new Float64Array(cap).fill(Infinity);
+        if (m.agg === 'max') a.mm = new Float64Array(cap).fill(-Infinity);
+        a.num = m.col >= 0 ? num(m.col) : null;
+      }
+      return a;
+    });
+    const ents = new Int32Array(3), cols = new Int32Array(2);
+    for (let k = 0; k < N; k++) {
+      const ri = idx[k], r = rows[ri];
+      const li = leafOf[k];
+      let ne = 0;
+      ents[ne++] = li;
+      if (two) ents[ne++] = L + leafGroup[li];
+      ents[ne++] = grandEnt;
+      let nc = 0;
+      if (split) { cols[nc++] = colRemap[rawColOf[k]]; }
+      cols[nc++] = totCol;
+      for (let e = 0; e < ne; e++) {
+        for (let q = 0; q < nc; q++) {
+          const s = slot(ents[e] * W + cols[q]);
+          rowCnt[s]++;
+          for (let m = 0; m < acc.length; m++) {
+            const a = acc[m];
+            if (a.agg === 'count') { if (a.n && !blankVal(r[a.col])) a.n[s]++; }
+            else if (a.agg === 'distinct') {
+              const v = cellStrT(r[a.col]);
+              if (v !== '') { let set = a.sets[s]; if (!set) { set = new Set(); a.sets[s] = set; } set.add(v); }
+            } else if (a.num) {
+              const x = a.num[ri];
+              if (Number.isNaN(x)) continue;
+              a.n[s]++;
+              if (a.sum) a.sum[s] += x;
+              else if (a.agg === 'min') { if (x < a.mm[s]) a.mm[s] = x; }
+              else if (x > a.mm[s]) a.mm[s] = x;
+            }
+          }
+        }
+      }
+    }
+    // value(ent, col, m) -> number or null (no rows / no numbers there)
+    function value(ent, col, m) {
+      const i = ent * W + col;
+      let s;
+      if (dense) s = i; else { s = slotOf.get(i); if (s === undefined) return null; }
+      if (!rowCnt[s]) return null;
+      const a = acc[m];
+      if (a.agg === 'count') return a.n ? a.n[s] : rowCnt[s];
+      if (a.agg === 'distinct') return a.sets[s] ? a.sets[s].size : 0;
+      if (!a.n[s]) return null;
+      if (a.agg === 'sum') return a.sum[s];
+      if (a.agg === 'avg') return a.sum[s] / a.n[s];
+      return a.mm[s];
+    }
+    const groups = [];
+    if (two) {
+      for (let g = 0; g < G; g++) groups.push({ key: grpKeys[g], ent: L + g, leaves: [] });
+      for (let li = 0; li < L; li++) groups[leafGroup[li]].leaves.push(li);
+    }
+    return {
+      rowCols: rc, two: two, colCol: cc, split: split, measures: meas, n: N,
+      colKeys: colKeys, other: other, colValues: colKeysRaw.length, nC: nC, W: W, totCol: totCol,
+      leafKeys: leafKeys, leafGroup: leafGroup, groups: groups, grandEnt: grandEnt,
+      value: value
+    };
+  }
+
+  function naturalCmp(a, b, coll) {
+    const ea = a === '', eb = b === '';
+    if (ea || eb) return ea === eb ? 0 : (ea ? 1 : -1); // blanks last
+    const na = parseNumber(a), nb = parseNumber(b);
+    if (!Number.isNaN(na) && !Number.isNaN(nb)) return na - nb || (a < b ? -1 : a > b ? 1 : 0);
+    return coll ? coll.compare(a, b) : (a < b ? -1 : a > b ? 1 : 0);
+  }
+
+  // Display order. sort: { by: 'label' | 'value', col, m, dir }.
+  // Returns [{ t: 'leaf', li } | { t: 'sub', g }] (grand total is not included).
+  function pivotOrder(res, sort, coll) {
+    sort = sort || { by: 'label', dir: 1 };
+    const dir = sort.dir < 0 ? -1 : 1;
+    const byVal = sort.by === 'value';
+    const vcmp = function (a, b) { // nulls last whatever the direction
+      if (a === null || b === null) return a === b ? 0 : (a === null ? 1 : -1);
+      return (a - b) * dir;
+    };
+    const leafCmp = function (a, b) {
+      if (byVal) return vcmp(res.value(a, sort.col, sort.m), res.value(b, sort.col, sort.m)) || a - b;
+      const ka = res.leafKeys[a], kb = res.leafKeys[b];
+      const k = ka.length - 1;
+      return naturalCmp(ka[k], kb[k], coll) * dir || a - b;
+    };
+    const out = [];
+    if (!res.two) {
+      const ids = res.leafKeys.map(function (_, i) { return i; });
+      ids.sort(leafCmp);
+      for (const li of ids) out.push({ t: 'leaf', li: li });
+      return out;
+    }
+    const gs = res.groups.map(function (g, i) { return i; });
+    gs.sort(function (a, b) {
+      if (byVal) return vcmp(res.value(res.groups[a].ent, sort.col, sort.m), res.value(res.groups[b].ent, sort.col, sort.m)) || a - b;
+      return naturalCmp(res.groups[a].key, res.groups[b].key, coll) * dir || a - b;
+    });
+    for (const g of gs) {
+      const leaves = res.groups[g].leaves.slice().sort(leafCmp);
+      for (const li of leaves) out.push({ t: 'leaf', li: li });
+      if (leaves.length > 1) out.push({ t: 'sub', g: g });
+    }
+    return out;
+  }
+
+  // Flat matrix for copying: header row + body rows (numbers stay numbers).
+  // lab: { rowNames: [..], measure(m) -> label, total, sub(key), grand, empty, other }
+  function pivotMatrix(res, order, lab) {
+    const head = lab.rowNames.slice();
+    const colsOut = []; // [colIndex, m]
+    const multi = res.measures.length > 1;
+    if (res.split) {
+      for (let c = 0; c < res.nC; c++) {
+        const name = c < res.colKeys.length ? (res.colKeys[c] === '' ? lab.empty : res.colKeys[c]) : lab.other;
+        for (let m = 0; m < res.measures.length; m++) { head.push(multi ? name + ' · ' + lab.measure(m) : name); colsOut.push([c, m]); }
+      }
+      for (let m = 0; m < res.measures.length; m++) { head.push(multi ? lab.total + ' · ' + lab.measure(m) : lab.total); colsOut.push([res.totCol, m]); }
+    } else {
+      for (let m = 0; m < res.measures.length; m++) { head.push(lab.measure(m)); colsOut.push([0, m]); }
+    }
+    const body = [];
+    const vals = function (ent) { return colsOut.map(function (cm) { return res.value(ent, cm[0], cm[1]); }); };
+    for (const it of order) {
+      if (it.t === 'leaf') {
+        const keys = res.leafKeys[it.li].map(function (k) { return k === '' ? lab.empty : k; });
+        body.push({ t: 'leaf', li: it.li, labels: keys, values: vals(it.li) });
+      } else {
+        const g = res.groups[it.g];
+        body.push({ t: 'sub', g: it.g, labels: [lab.sub(g.key === '' ? lab.empty : g.key), ''], values: vals(g.ent) });
+      }
+    }
+    const grandLabels = lab.rowNames.map(function (_, i) { return i ? '' : lab.grand; });
+    body.push({ t: 'grand', labels: grandLabels, values: vals(res.grandEnt) });
+    return { head: head, cols: colsOut, body: body };
+  }
+
+  function numOut(v) { return v === null || v === undefined || !isFinite(v) ? '' : String(Number(v.toPrecision(12))); }
+
   return {
+    parseDateish: parseDateish, normKey: normKey, FILTER_OPS: FILTER_OPS, filterNeeds: filterNeeds, filterComplete: filterComplete,
+    compileFilter: compileFilter, pivot: pivot, pivotOrder: pivotOrder, pivotMatrix: pivotMatrix, naturalCmp: naturalCmp, numOut: numOut,
     parseCSV: parseCSV, detectDelimiter: detectDelimiter, detectEol: detectEol, buildTable: buildTable,
     parseNumber: parseNumber, isNumericColumn: isNumericColumn, columnStats: columnStats, aggregate: aggregate,
     csvCell: csvCell, serializeCSV: serializeCSV, markdownTable: markdownTable,
@@ -783,7 +1228,12 @@ const state = {
   sel: null,               // { ri, c } ; c === -1 selects the whole row
   editing: null,
   chart: { type: 'bar', x: 0, y: -1, agg: 'count', top: 12 },
-  loading: false, reading: false, reloadQueued: false
+  loading: false, reading: false, reloadQueued: false,
+  // condition filters: items [{ id, ci, op, v, v2, list }], combined with AND / OR
+  filters: [], fmode: 'and', fsig: '', forceShow: new Set(), fDropped: 0,
+  dataVer: 0, numCache: [], dateCache: [], match: null,
+  pivot: { rows: [-1, -1], col: -1, measures: [], sort: { by: 'label', dir: 1 }, shown: 500 },
+  pvCache: null
 };
 
 function $(id) { return document.getElementById(id); }
@@ -791,6 +1241,31 @@ function T(zhText, enText) { return state.zh ? zhText : enText; }
 function colLabel(i) { return T('列' + (i + 1), 'Column ' + (i + 1)); }
 function headName(c) { const h = state.header[c]; return h === '' || h === undefined ? colLabel(c) : h; }
 function canEdit() { return state.mode === 'edit' && !state.roReason; }
+function bumpData() { state.dataVer++; state.match = null; state.pvCache = null; state.stats = null; }
+// Parsed numbers / dates per column, built on first use and kept in step with edits.
+function numCol(c) {
+  let a = state.numCache[c];
+  if (!a || a.length !== state.rows.length) {
+    const rows = state.rows, n = rows.length;
+    a = new Float64Array(n);
+    for (let i = 0; i < n; i++) a[i] = CORE.parseNumber(cellStr(rows[i][c]));
+    state.numCache[c] = a;
+  }
+  return a;
+}
+function dateCol(c) {
+  let a = state.dateCache[c];
+  if (!a || a.length !== state.rows.length) {
+    const rows = state.rows, n = rows.length;
+    a = new Float64Array(n);
+    for (let i = 0; i < n; i++) a[i] = CORE.parseDateish(rows[i][c]);
+    state.dateCache[c] = a;
+  }
+  return a;
+}
+function collator() { return new Intl.Collator(state.zh ? 'zh' : undefined, { numeric: true, sensitivity: 'base' }); }
+function hasConds() { return state.filters.some(function (f) { return CORE.filterComplete(f); }); }
+function narrowed() { return !!state.filter.trim() || hasConds(); }
 function cellStr(v) { return v === undefined || v === null ? '' : String(v); }
 
 function toast(text) {
@@ -990,8 +1465,12 @@ async function loadFromDisk(keepView) {
   state.delim = CORE.detectDelimiter(r.text, (state.meta && state.meta.name) || '');
   const t = CORE.buildTable(CORE.parseCSV(r.text, state.delim), colLabel);
   const sameShape = keepView && t.header.length === state.header.length;
+  const oldNames = state.header.slice();
   state.header = t.header;
   state.rows = t.rows;
+  if (!sameShape && state.filters.length) { // the columns moved: follow them by name
+    state.filters = state.filters.filter(function (f) { f.ci = resolveCol({ name: cellStr(oldNames[f.ci]), ci: f.ci }); return f.ci >= 0; });
+  }
   state.undo = []; state.redo = []; state.savedDepth = 0; state.edited.clear();
   state.roReason = state.mode === 'edit' && state.truncated
     ? T('文件超过 16 MB，只载入了前 16 MB，为免丢数据此处只读', 'Over 16 MB: only the first 16 MB is loaded, so editing is off to avoid losing data')
@@ -1006,6 +1485,9 @@ async function loadFromDisk(keepView) {
   setDirty(false);
   structureChanged();
   if (!sameShape) resetChart(); else clampChart();
+  if (!state.restored) { state.restored = true; resetPivot(); try { await restoreFile(); } catch (e) { /* ignore */ } }
+  else if (!sameShape) { resetPivot(); filtersChanged(true); }
+  else { clampPivot(); filtersChanged(true); }
   renderAll();
   if (sameShape) $('table-wrap').scrollTop = scroll;
   if (state.reloadQueued) { state.reloadQueued = false; checkDisk(); }
@@ -1017,24 +1499,64 @@ function structureChanged() {
   for (let c = 0; c < state.header.length; c++) if (!state.hidden.has(c)) state.vcols.push(c);
   state.numeric = state.header.map(function (_, c) { return CORE.isNumericColumn(state.rows, c); });
   state.search = new Array(state.rows.length);
-  state.stats = null;
+  state.numCache = []; state.dateCache = [];
+  bumpData();
 }
 function rowChanged(ri, c) {
   state.search[ri] = undefined;
-  if (c !== undefined) state.numeric[c] = CORE.isNumericColumn(state.rows, c);
-  state.stats = null;
+  if (c !== undefined) {
+    state.numeric[c] = CORE.isNumericColumn(state.rows, c);
+    const v = cellStr(state.rows[ri] && state.rows[ri][c]);
+    if (state.numCache[c] && state.numCache[c].length === state.rows.length) state.numCache[c][ri] = CORE.parseNumber(v);
+    if (state.dateCache[c] && state.dateCache[c].length === state.rows.length) state.dateCache[c][ri] = CORE.parseDateish(v);
+  } else { state.numCache = []; state.dateCache = []; }
+  bumpData();
+}
+
+// A column worth grouping by: the first text column with a handful of repeating
+// values (region, category…), judged on a sample.
+function pickGroupCol() {
+  const cols = state.header.length;
+  const lim = Math.min(state.rows.length, 2000);
+  for (let i = 0; i < cols; i++) {
+    if (state.numeric[i] || looksDate(i)) continue;
+    const d = sampleDistinct(i, lim);
+    if (d > 1 && d <= Math.max(2, Math.min(200, lim * 0.5))) return i;
+  }
+  for (let i = 0; i < cols; i++) if (!state.numeric[i]) return i;
+  return cols ? 0 : -1;
+}
+// A numeric column worth summing: one named like an amount, else the first.
+const AMOUNT_RE = /金额|销售额|营业额|收入|营收|总额|总价|合计|利润|费用|成本|支出|价格|amount|revenue|sales|total|profit|cost|price|spend|value/i;
+function pickValueCol(exclude) {
+  let first = -1;
+  for (let i = 0; i < state.header.length; i++) {
+    if (!state.numeric[i] || (exclude && exclude.indexOf(i) >= 0)) continue;
+    if (first < 0) first = i;
+    if (AMOUNT_RE.test(cellStr(state.header[i]))) return i;
+  }
+  return first;
+}
+function looksDate(c) {
+  const rows = state.rows, n = Math.min(rows.length, 200);
+  let seen = 0, hit = 0;
+  for (let i = 0; i < n; i++) { const s = cellStr(rows[i][c]).trim(); if (!s) continue; seen++; if (!Number.isNaN(CORE.parseDateish(s))) hit++; }
+  return seen > 0 && hit / seen >= 0.9;
+}
+function sampleDistinct(c, lim) {
+  const s = new Set(), rows = state.rows, n = Math.min(rows.length, lim || 2000);
+  for (let i = 0; i < n; i++) s.add(cellStr(rows[i][c]).trim());
+  return s.size;
 }
 
 function resetChart() {
   const cols = state.header.length, c = state.chart;
   c.type = 'bar'; c.top = 12;
   if (!cols) { c.x = -1; c.y = -1; c.agg = 'count'; return; }
-  // category: the first text column with repeats; value: the first numeric column
-  let x = -1;
-  for (let i = 0; i < cols; i++) if (!state.numeric[i]) { x = i; break; }
+  // category: a text column with repeating values; value: an amount-like numeric column
+  let x = pickGroupCol();
   if (x < 0) x = 0;
-  let y = -1;
-  for (let i = 0; i < cols; i++) if (i !== x && state.numeric[i]) { y = i; break; }
+  const y = pickValueCol([x]);
   c.x = x; c.y = y;
   c.agg = y >= 0 ? 'sum' : 'count';
 }
@@ -1064,12 +1586,36 @@ function rowText(ri) {
   return s;
 }
 
+// Rows that pass the condition filters and the search, in file order.
+// Cached until the data, the filters or the search change.
+function matchIdx() {
+  const q = state.filter.trim().toLowerCase();
+  const sig = state.dataVer + '|' + state.fsig + '|' + q;
+  if (state.match && state.match.sig === sig) return state.match.idx;
+  const n = state.rows.length, rows = state.rows, force = state.forceShow;
+  const ctx = { rows: rows, num: numCol, date: dateCol, coll: collator() };
+  const preds = [];
+  for (const f of state.filters) { const p = CORE.compileFilter(f, ctx); if (p) preds.push(p); }
+  const any = state.fmode === 'or';
+  const idx = [];
+  for (let i = 0; i < n; i++) {
+    if (force.size && force.has(rows[i])) { idx.push(i); continue; }
+    if (preds.length) {
+      let ok;
+      if (any) { ok = false; for (let k = 0; k < preds.length; k++) if (preds[k](i)) { ok = true; break; } }
+      else { ok = true; for (let k = 0; k < preds.length; k++) if (!preds[k](i)) { ok = false; break; } }
+      if (!ok) continue;
+    }
+    if (q && rowText(i).indexOf(q) < 0) continue;
+    idx.push(i);
+  }
+  state.match = { sig: sig, idx: idx };
+  return idx;
+}
+
 function computeView() {
   const n = state.rows.length;
-  let idx = [];
-  const f = state.filter.trim().toLowerCase();
-  if (f) { for (let i = 0; i < n; i++) if (rowText(i).indexOf(f) >= 0) idx.push(i); }
-  else { idx = new Array(n); for (let i = 0; i < n; i++) idx[i] = i; }
+  const idx = matchIdx().slice();
   if (state.sortCol >= 0 && state.sortCol < state.header.length) {
     const col = state.sortCol, dir = state.sortDir, rows = state.rows;
     if (state.numeric[col]) {
@@ -1206,14 +1752,29 @@ function updateTableFooter() {
   ge.hidden = idx.length > 0;
   if (!idx.length) {
     const msg = document.createElement('div');
-    if (state.filter.trim()) {
-      msg.textContent = T('没有匹配“' + state.filter.trim() + '”的行', 'No rows match “' + state.filter.trim() + '”');
+    if (narrowed() && state.rows.length) {
+      const s = state.filter.trim();
+      msg.textContent = s && !hasConds() ? T('没有匹配“' + s + '”的行', 'No rows match “' + s + '”')
+        : s ? T('没有同时符合筛选条件和“' + s + '”的行', 'No rows match the filters and “' + s + '”')
+        : T('没有符合筛选条件的行', 'No rows match the filters');
       ge.appendChild(msg);
-      const b = document.createElement('button');
-      b.className = 'btn small';
-      b.textContent = T('清除搜索', 'Clear search');
-      b.addEventListener('click', function () { setFilter(''); });
-      ge.appendChild(b);
+      const acts = document.createElement('div');
+      acts.style.cssText = 'display:flex;gap:8px;justify-content:center;flex-wrap:wrap';
+      if (s) {
+        const b = document.createElement('button');
+        b.className = 'btn small';
+        b.textContent = T('清除搜索', 'Clear search');
+        b.addEventListener('click', function () { setFilter(''); });
+        acts.appendChild(b);
+      }
+      if (hasConds()) {
+        const b2 = document.createElement('button');
+        b2.className = 'btn small';
+        b2.textContent = T('清除筛选条件', 'Clear filters');
+        b2.addEventListener('click', function () { clearFilters(); });
+        acts.appendChild(b2);
+      }
+      ge.appendChild(acts);
     } else {
       msg.textContent = T('还没有数据行', 'No data rows yet');
       ge.appendChild(msg);
@@ -1228,7 +1789,7 @@ function updateTableFooter() {
   }
   const shownCols = state.vcols.length < state.header.length
     ? T(' · 隐藏 ' + (state.header.length - state.vcols.length) + ' 列', ' · ' + (state.header.length - state.vcols.length) + ' hidden') : '';
-  $('table-info').textContent = (state.filter.trim()
+  $('table-info').textContent = (narrowed()
     ? T('匹配 ' + idx.length + ' / ' + state.rows.length + ' 行', idx.length + ' of ' + state.rows.length + ' rows')
     : T('共 ' + state.rows.length + ' 行', state.rows.length + ' rows')) + shownCols;
 }
@@ -1237,9 +1798,11 @@ function setFilter(v) {
   state.filter = v;
   if ($('filter').value !== v) $('filter').value = v;
   state.shown = PAGE;
-  state.stats = null;
-  renderTable();
-  $('table-wrap').scrollTop = 0;
+  if (state.forceShow.size) state.forceShow = new Set();
+  bumpData();
+  renderFilterBar();
+  if (state.tab === 'table') { renderTable(); $('table-wrap').scrollTop = 0; }
+  else setTab(state.tab);
 }
 
 function sortBy(c) {
@@ -1433,7 +1996,18 @@ function onGridContext(e) {
   const items = [];
   if (c >= 0) items.push({ label: T('复制单元格', 'Copy cell'), key: 'Ctrl+C', fn: copySelection });
   items.push({ label: T('复制整行', 'Copy row'), fn: function () { select(ri, -1, { scroll: false }); copySelection(); } });
-  if (c >= 0) items.push({ label: T('按此值筛选', 'Filter by this value'), disabled: cellStr(state.rows[ri][c]).trim() === '', fn: function () { setFilter(cellStr(state.rows[ri][c]).trim()); } });
+  if (c >= 0) {
+    const v = cellStr(state.rows[ri][c]).trim();
+    const short = v === '' ? T('（空）', '(empty)') : (v.length > 18 ? v.slice(0, 18) + '…' : v);
+    items.push('-');
+    items.push({ label: T('筛选：等于 ', 'Filter: equals ') + short, fn: function () { addFilter(v === '' ? { ci: c, op: 'empty' } : { ci: c, op: 'in', list: [v] }); } });
+    items.push({ label: T('筛选：不等于 ', 'Filter: not ') + short, fn: function () { addFilter(v === '' ? { ci: c, op: 'notempty' } : { ci: c, op: 'nin', list: [v] }); } });
+    if (state.numeric[c] && !Number.isNaN(CORE.parseNumber(v))) {
+      items.push({ label: T('筛选：≥ ', 'Filter: ≥ ') + short, fn: function () { addFilter({ ci: c, op: 'ge', v: v }); } });
+      items.push({ label: T('筛选：≤ ', 'Filter: ≤ ') + short, fn: function () { addFilter({ ci: c, op: 'le', v: v }); } });
+    }
+    items.push({ label: T('搜索此值', 'Search for this value'), disabled: v === '', fn: function () { setFilter(v); } });
+  }
   if (canEdit()) {
     items.push('-');
     if (c >= 0) items.push({ label: T('编辑', 'Edit'), key: 'Enter', fn: function () { startEdit(ri, c); } });
@@ -1442,6 +2016,553 @@ function onGridContext(e) {
     items.push({ label: T('删除此行', 'Delete row'), danger: true, fn: function () { deleteRow(ri); } });
   }
   openMenu(items, { x: e.clientX, y: e.clientY });
+}
+
+
+/* ==========================================================================
+ * Condition filters (chips). They narrow every tab: table, pivot, charts
+ * and stats, together with the search box; saved per file name.
+ * ========================================================================== */
+const FUNNEL = '<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 3h11.6l-4.5 5.4v4.3l-2.6 1.3V8.4z"/></svg>';
+let filterSeq = 0;
+
+function opSymbol(op) {
+  switch (op) {
+    case 'eq': return '=';
+    case 'ne': return '≠';
+    case 'contains': return T('包含', 'contains');
+    case 'ncontains': return T('不包含', 'excludes');
+    case 'gt': return '>';
+    case 'ge': return '≥';
+    case 'lt': return '<';
+    case 'le': return '≤';
+    case 'between': return T('介于', 'between');
+    case 'in': return T('属于', 'in');
+    case 'nin': return T('不属于', 'not in');
+    case 'empty': return T('为空', 'is empty');
+    case 'notempty': return T('不为空', 'is not empty');
+  }
+  return op;
+}
+function opOption(op) {
+  switch (op) {
+    case 'eq': return T('= 等于', '= equals');
+    case 'ne': return T('≠ 不等于', '≠ does not equal');
+    case 'contains': return T('包含', 'contains');
+    case 'ncontains': return T('不包含', 'does not contain');
+    case 'gt': return T('> 大于', '> greater than');
+    case 'ge': return T('≥ 大于等于', '≥ at least');
+    case 'lt': return T('< 小于', '< less than');
+    case 'le': return T('≤ 小于等于', '≤ at most');
+    case 'between': return T('介于…之间', 'between');
+    case 'in': return T('属于列表（多选）', 'is one of (pick)');
+    case 'nin': return T('不属于列表', 'is none of');
+    case 'empty': return T('为空', 'is empty');
+    case 'notempty': return T('不为空', 'is not empty');
+  }
+  return op;
+}
+function shortVal(v, max) {
+  const s = cellStr(v).trim();
+  if (s === '') return T('（空）', '(empty)');
+  return s.length > (max || 24) ? s.slice(0, max || 24) + '…' : s;
+}
+// [columnName, operator, value text] of one condition
+function filterParts(f) {
+  const col = f.ci >= 0 && f.ci < state.header.length ? headName(f.ci) : '?';
+  let op = opSymbol(f.op), val = '';
+  if (f.op === 'in' || f.op === 'nin') {
+    const list = f.list || [];
+    if (list.length === 1) { op = f.op === 'in' ? '=' : '≠'; val = shortVal(list[0]); }
+    else val = list.slice(0, 2).map(function (x) { return shortVal(x, 14); }).join(', ') + (list.length > 2 ? ' +' + (list.length - 2) : '');
+  } else if (f.op === 'between') {
+    if (cellStr(f.v).trim() === '') { op = '≤'; val = shortVal(f.v2); }
+    else if (cellStr(f.v2).trim() === '') { op = '≥'; val = shortVal(f.v); }
+    else val = shortVal(f.v, 14) + ' – ' + shortVal(f.v2, 14);
+  } else if (f.op === 'eq' || f.op === 'ne') val = shortVal(f.v);
+  else if (CORE.filterNeeds(f.op) === 1) val = '“' + shortVal(f.v) + '”';
+  if ((f.op === 'gt' || f.op === 'ge' || f.op === 'lt' || f.op === 'le')) val = shortVal(f.v);
+  return [col, op, val];
+}
+// One line for notes, exports and the composer: 城市 = 北京 且 金额 > 100
+function filterDesc() {
+  const fs = state.filters.filter(function (f) { return CORE.filterComplete(f); });
+  if (!fs.length) return '';
+  return fs.map(function (f) { return filterParts(f).filter(Boolean).join(' '); })
+    .join(state.fmode === 'or' ? T(' 或 ', ' OR ') : T(' 且 ', ' AND '));
+}
+function narrowNote(n) {
+  const parts = [];
+  const fd = filterDesc();
+  if (fd) parts.push(T('筛选：', 'Filter: ') + fd);
+  if (state.filter.trim()) parts.push(T('搜索“', 'search “') + state.filter.trim() + '”');
+  return parts.length ? parts.join(' · ') + (n !== undefined ? T('（' + n + ' 行）', ' (' + n + ' rows)') : '') : '';
+}
+
+function filtersChanged(quiet) {
+  state.fsig = JSON.stringify([state.fmode, state.filters.map(function (f) { return [f.ci, f.op, f.v, f.v2, f.list]; })]);
+  if (state.forceShow.size) state.forceShow = new Set();
+  bumpData();
+  schedulePersist();
+  if (quiet) return;
+  state.shown = PAGE;
+  state.pivot.shown = 500;
+  renderFilterBar();
+  if (state.header.length) {
+    setTab(state.tab);
+    if (state.tab === 'table') $('table-wrap').scrollTop = 0;
+  }
+}
+function addFilter(f) {
+  f.id = ++filterSeq;
+  state.filters.push(f);
+  filtersChanged();
+}
+function removeFilter(id) {
+  state.filters = state.filters.filter(function (f) { return f.id !== id; });
+  filtersChanged();
+}
+function clearFilters() {
+  if (!state.filters.length) return;
+  state.filters = [];
+  filtersChanged();
+  toast(T('已清除筛选条件', 'Filters cleared'));
+}
+
+function updateFilterButton() {
+  const b = $('btn-filter');
+  const n = state.filters.length;
+  b.innerHTML = FUNNEL;
+  b.appendChild(document.createTextNode(T('筛选', 'Filter')));
+  if (n) { const s = document.createElement('span'); s.className = 'badge'; s.textContent = n; b.appendChild(s); }
+  b.classList.toggle('on', n > 0);
+  b.title = T('按列加条件筛选（作用于数据、透视、图表和统计）', 'Filter by column conditions (applies to data, pivot, charts and stats)');
+  b.setAttribute('aria-label', T('筛选', 'Filter') + (n ? ' (' + n + ')' : ''));
+  b.disabled = !state.header.length;
+}
+
+function renderFilterBar() {
+  updateFilterButton();
+  const bar = $('fbar');
+  bar.textContent = '';
+  const fs = state.filters;
+  if (!fs.length || !state.header.length) { bar.hidden = true; return; }
+  bar.hidden = false;
+  bar.setAttribute('aria-label', T('筛选条件', 'Filters'));
+  const lab = document.createElement('span');
+  lab.className = 'f-lab';
+  lab.innerHTML = FUNNEL;
+  lab.appendChild(document.createTextNode(T('筛选', 'Filter')));
+  bar.appendChild(lab);
+  if (fs.length > 1) {
+    const mb = document.createElement('button');
+    mb.className = 'mode-btn';
+    mb.title = T('切换：同时满足全部条件 / 满足任一条件', 'Toggle: match all conditions / any condition');
+    mb.appendChild(document.createTextNode(T('满足', 'Match ')));
+    const b = document.createElement('b');
+    b.textContent = state.fmode === 'or' ? T('任一', 'any') : T('全部', 'all');
+    mb.appendChild(b);
+    mb.addEventListener('click', function () { state.fmode = state.fmode === 'or' ? 'and' : 'or'; filtersChanged(); });
+    bar.appendChild(mb);
+  }
+  fs.forEach(function (f) {
+    const chip = document.createElement('span');
+    chip.className = 'chip' + (CORE.filterComplete(f) ? '' : ' bad');
+    const main = document.createElement('button');
+    main.className = 'chip-main';
+    main.dataset.anchor = '1';
+    const parts = filterParts(f);
+    const b = document.createElement('b'); b.textContent = parts[0];
+    const op = document.createElement('span'); op.className = 'op'; op.textContent = ' ' + parts[1] + ' ';
+    main.appendChild(b); main.appendChild(op);
+    if (parts[2]) main.appendChild(document.createTextNode(parts[2]));
+    main.title = parts.filter(Boolean).join(' ') + ' · ' + T('点击修改', 'click to edit');
+    main.addEventListener('click', function (e) { e.stopPropagation(); openFilterEditor(f, main); });
+    const x = document.createElement('button');
+    x.className = 'chip-x';
+    x.textContent = '×';
+    x.title = T('去掉这个条件', 'Remove this condition');
+    x.setAttribute('aria-label', T('去掉条件 ', 'Remove condition ') + parts.join(' '));
+    x.addEventListener('click', function () { removeFilter(f.id); });
+    chip.appendChild(main); chip.appendChild(x);
+    bar.appendChild(chip);
+  });
+  const add = document.createElement('button');
+  add.className = 'link-btn';
+  add.dataset.anchor = '1';
+  add.textContent = T('＋ 条件', '+ Condition');
+  add.addEventListener('click', function (e) { e.stopPropagation(); openFilterEditor(null, add); });
+  bar.appendChild(add);
+  const clr = document.createElement('button');
+  clr.className = 'link-btn muted';
+  clr.textContent = T('清除', 'Clear');
+  clr.addEventListener('click', clearFilters);
+  bar.appendChild(clr);
+  const cnt = document.createElement('span');
+  cnt.className = 'f-count';
+  const n = narrowed() ? matchIdx().length : state.rows.length;
+  cnt.textContent = T(n.toLocaleString() + ' / ' + state.rows.length.toLocaleString() + ' 行', n.toLocaleString() + ' of ' + state.rows.length.toLocaleString() + ' rows');
+  bar.appendChild(cnt);
+}
+
+// Distinct values of a column over all rows, most frequent first.
+let distinctCache = null;
+function distinctValues(c) {
+  const key = state.dataVer + ':' + c;
+  if (distinctCache && distinctCache.key === key) return distinctCache.list;
+  const m = new Map(), rows = state.rows;
+  for (let i = 0; i < rows.length; i++) {
+    const s = cellStr(rows[i][c]).trim();
+    const k = s.toLowerCase();
+    const e = m.get(k);
+    if (e) e.n++; else m.set(k, { v: s, n: 1 });
+  }
+  const list = Array.from(m.values());
+  const coll = collator();
+  list.sort(function (a, b) { return b.n - a.n || CORE.naturalCmp(a.v, b.v, coll); });
+  distinctCache = { key: key, list: list };
+  return list;
+}
+
+// The editor lives in the shared #menu popover. f: an existing condition or null.
+function openFilterEditor(f, anchor, presetCol) {
+  if (!state.header.length) return;
+  if (state.editing) commitEdit(true);
+  const isNew = !f;
+  const draft = f ? { ci: f.ci, op: f.op, v: f.v, v2: f.v2, list: (f.list || []).slice() }
+    : { ci: presetCol !== undefined ? presetCol : (state.sel && state.sel.c >= 0 ? state.sel.c : Math.max(0, pickGroupCol())), op: '', v: '', v2: '', list: [] };
+  let opTouched = !isNew;
+  const defaultOp = function (c) { return state.numeric[c] ? 'ge' : looksDate(c) ? 'between' : 'in'; };
+  if (!draft.op) draft.op = defaultOp(draft.ci);
+  let listSel = new Set((draft.list || []).map(function (x) { return CORE.normKey(x); }));
+  let listVals = new Map(); (draft.list || []).forEach(function (x) { listVals.set(CORE.normKey(x), x); });
+  let listQuery = '';
+
+  const m = $('menu');
+  m.className = 'menu fpanel';
+  m.textContent = '';
+  m.setAttribute('role', 'dialog');
+  m.setAttribute('aria-label', T('筛选条件', 'Filter condition'));
+  const title = document.createElement('div');
+  title.className = 'fp-title';
+  title.textContent = isNew ? T('添加筛选条件', 'Add a filter') : T('修改筛选条件', 'Edit filter');
+  m.appendChild(title);
+
+  const r1 = document.createElement('div'); r1.className = 'fp-row';
+  const colSel = document.createElement('select');
+  colSel.setAttribute('aria-label', T('列', 'Column'));
+  state.header.forEach(function (_, c) { colSel.appendChild(new Option((state.numeric[c] ? '# ' : '') + headName(c), String(c))); });
+  colSel.value = String(draft.ci);
+  r1.appendChild(colSel);
+  m.appendChild(r1);
+
+  const r2 = document.createElement('div'); r2.className = 'fp-row';
+  const opSel = document.createElement('select');
+  opSel.setAttribute('aria-label', T('条件', 'Condition'));
+  CORE.FILTER_OPS.forEach(function (op) { opSel.appendChild(new Option(opOption(op), op)); });
+  opSel.value = draft.op;
+  r2.appendChild(opSel);
+  m.appendChild(r2);
+
+  const body = document.createElement('div');
+  m.appendChild(body);
+
+  const acts = document.createElement('div'); acts.className = 'fp-acts';
+  if (!isNew) {
+    const del = document.createElement('button');
+    del.className = 'btn small ghost left';
+    del.textContent = T('删除条件', 'Remove');
+    del.addEventListener('click', function () { closeMenu(); removeFilter(f.id); });
+    acts.appendChild(del);
+  }
+  const cancel = document.createElement('button');
+  cancel.className = 'btn small'; cancel.textContent = T('取消', 'Cancel');
+  cancel.addEventListener('click', closeMenu);
+  const ok = document.createElement('button');
+  ok.className = 'btn small primary'; ok.textContent = isNew ? T('添加', 'Add') : T('应用', 'Apply');
+  acts.appendChild(cancel); acts.appendChild(ok);
+  m.appendChild(acts);
+
+  let inp1 = null, inp2 = null;
+  function valueInput(value, ph) {
+    const i = document.createElement('input');
+    i.type = 'text'; i.value = cellStr(value); i.placeholder = ph || T('值', 'value');
+    i.spellcheck = false; i.autocomplete = 'off';
+    i.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); apply(); } });
+    return i;
+  }
+  function renderBody() {
+    body.textContent = '';
+    inp1 = inp2 = null;
+    const need = CORE.filterNeeds(draft.op);
+    const c = draft.ci;
+    if (need === 1) {
+      const r = document.createElement('div'); r.className = 'fp-row';
+      inp1 = valueInput(draft.v, state.numeric[c] && draft.op !== 'contains' && draft.op !== 'ncontains' ? T('数字', 'number') : T('值', 'value'));
+      const dl = document.createElement('datalist');
+      dl.id = 'fp-dl';
+      distinctValues(c).slice(0, 60).forEach(function (e) { if (e.v !== '') dl.appendChild(new Option(e.v)); });
+      inp1.setAttribute('list', 'fp-dl');
+      r.appendChild(inp1); r.appendChild(dl);
+      body.appendChild(r);
+      if (draft.op === 'eq' || draft.op === 'ne') hint(T('不区分大小写；数字按数值比较（1 与 1.0 相等）。留空表示空单元格。', 'Case-insensitive; numbers compare by value (1 equals 1.0). Leave blank to match empty cells.'));
+      else if (draft.op === 'contains' || draft.op === 'ncontains') hint(T('不区分大小写。', 'Case-insensitive.'));
+      else hint(T('数字按大小比较；日期（如 2026-01-31）按先后；其余按文字顺序。空单元格不计入。', 'Numbers by size, dates (e.g. 2026-01-31) by time, anything else in text order. Empty cells never match.'));
+    } else if (need === 2) {
+      const r = document.createElement('div'); r.className = 'fp-row';
+      inp1 = valueInput(draft.v, T('从', 'from'));
+      inp2 = valueInput(draft.v2, T('到', 'to'));
+      const and = document.createElement('span'); and.className = 'and'; and.textContent = T('至', 'to');
+      r.appendChild(inp1); r.appendChild(and); r.appendChild(inp2);
+      body.appendChild(r);
+      hint(T('含两端；只填一边就是 ≥ 或 ≤。数字、日期都可以。', 'Inclusive; fill one side only for ≥ or ≤. Works for numbers and dates.'));
+    } else if (need === 'list') {
+      renderList();
+    }
+  }
+  function hint(text) { const h = document.createElement('div'); h.className = 'fp-hint'; h.textContent = text; body.appendChild(h); }
+  function renderList() {
+    const all = distinctValues(draft.ci);
+    const search = document.createElement('input');
+    search.type = 'text'; search.className = 'fp-search'; search.value = listQuery;
+    search.placeholder = T('搜索值（共 ' + all.length + ' 个）', 'Search values (' + all.length + ')');
+    search.spellcheck = false; search.autocomplete = 'off';
+    const la = document.createElement('div'); la.className = 'fp-listacts';
+    const selAll = document.createElement('button'); selAll.className = 'link-btn'; selAll.textContent = T('全选', 'Select all');
+    const selNone = document.createElement('button'); selNone.className = 'link-btn muted'; selNone.textContent = T('清空', 'Clear');
+    const cnt = document.createElement('span'); cnt.className = 'cnt';
+    la.appendChild(selAll); la.appendChild(selNone); la.appendChild(cnt);
+    const box = document.createElement('div'); box.className = 'fp-list';
+    body.appendChild(search); body.appendChild(la); body.appendChild(box);
+    let visible = [];
+    const LIMIT = 300;
+    function paintCount() { cnt.textContent = T('已选 ' + listSel.size, listSel.size + ' selected'); }
+    function paint() {
+      box.textContent = '';
+      const q = listQuery.trim().toLowerCase();
+      visible = [];
+      let more = 0;
+      for (const e of all) {
+        if (q && e.v.toLowerCase().indexOf(q) < 0 && !(e.v === '' && T('（空）', '(empty)').indexOf(q) >= 0)) continue;
+        if (visible.length >= LIMIT) { more++; continue; }
+        visible.push(e);
+      }
+      for (const e of visible) {
+        const k = e.v.toLowerCase();
+        const l = document.createElement('label');
+        const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = listSel.has(k);
+        cb.addEventListener('change', function () {
+          if (cb.checked) { listSel.add(k); listVals.set(k, e.v); } else listSel.delete(k);
+          paintCount();
+        });
+        const v = document.createElement('span'); v.className = 'v'; v.textContent = e.v === '' ? T('（空）', '(empty)') : e.v; v.title = e.v;
+        const n = document.createElement('span'); n.className = 'n'; n.textContent = e.n.toLocaleString();
+        l.appendChild(cb); l.appendChild(v); l.appendChild(n);
+        box.appendChild(l);
+      }
+      if (!visible.length) { const d = document.createElement('div'); d.className = 'fp-more'; d.textContent = T('没有匹配的值', 'No matching values'); box.appendChild(d); }
+      if (more) { const d = document.createElement('div'); d.className = 'fp-more'; d.textContent = T('还有 ' + more + ' 个值，输入关键字缩小范围', more + ' more — type to narrow down'); box.appendChild(d); }
+      selAll.textContent = q ? T('全选搜索结果', 'Select matches') : T('全选', 'Select all');
+      paintCount();
+    }
+    search.addEventListener('input', function () { listQuery = search.value; paint(); });
+    search.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' && !ev.isComposing) {
+        ev.preventDefault();
+        // Enter with exactly one match picks it; otherwise apply
+        if (listQuery.trim() && visible.length === 1) { const k = visible[0].v.toLowerCase(); listSel.add(k); listVals.set(k, visible[0].v); paint(); }
+        else apply();
+      }
+    });
+    selAll.addEventListener('click', function () { visible.forEach(function (e) { const k = e.v.toLowerCase(); listSel.add(k); listVals.set(k, e.v); }); paint(); });
+    selNone.addEventListener('click', function () { listSel.clear(); paint(); });
+    paint();
+    inp1 = search;
+  }
+  function apply() {
+    const out = { ci: draft.ci, op: draft.op };
+    const need = CORE.filterNeeds(draft.op);
+    if (need === 1) out.v = inp1 ? inp1.value : '';
+    else if (need === 2) { out.v = inp1.value; out.v2 = inp2.value; }
+    else if (need === 'list') out.list = Array.from(listSel).map(function (k) { return listVals.get(k) !== undefined ? listVals.get(k) : k; });
+    if (!CORE.filterComplete(out)) {
+      toast(need === 'list' ? T('请至少勾选一个值', 'Pick at least one value') : T('请填写要比较的值', 'Enter a value to compare with'));
+      if (inp1) inp1.focus();
+      return;
+    }
+    closeMenu();
+    if (isNew) addFilter(out);
+    else { f.ci = out.ci; f.op = out.op; f.v = out.v; f.v2 = out.v2; f.list = out.list; filtersChanged(); }
+  }
+  colSel.addEventListener('change', function () {
+    draft.ci = Number(colSel.value);
+    if (!opTouched) { draft.op = defaultOp(draft.ci); opSel.value = draft.op; }
+    listSel = new Set(); listVals = new Map(); listQuery = '';
+    draft.v = inp1 && CORE.filterNeeds(draft.op) !== 'list' ? inp1.value : draft.v;
+    renderBody();
+  });
+  opSel.addEventListener('change', function () {
+    opTouched = true;
+    if (inp1 && CORE.filterNeeds(draft.op) !== 'list') draft.v = inp1.value;
+    if (inp2) draft.v2 = inp2.value;
+    draft.op = opSel.value;
+    renderBody();
+    if (inp1) inp1.focus();
+  });
+  ok.addEventListener('click', apply);
+  renderBody();
+  showMenuAt(anchor);
+  menuOpenedAt = Date.now();
+  setTimeout(function () { try { (inp1 || opSel).focus(); } catch (e) {} }, 0);
+}
+
+function onHeadContext(e) {
+  const th = e.target.closest('th.col-head');
+  if (!th) return;
+  e.preventDefault();
+  const c = Number(th.dataset.c);
+  const items = [
+    { label: T('筛选此列…', 'Filter this column…'), fn: function () { openFilterEditor(null, { x: e.clientX, y: e.clientY }, c); } },
+    '-',
+    { label: T('升序排列', 'Sort ascending'), fn: function () { state.sortCol = c; state.sortDir = 1; renderTable(); } },
+    { label: T('降序排列', 'Sort descending'), fn: function () { state.sortCol = c; state.sortDir = -1; renderTable(); } },
+    { label: T('取消排序', 'Clear sort'), disabled: state.sortCol < 0, fn: function () { state.sortCol = -1; state.sortDir = 1; renderTable(); } },
+    '-',
+    { label: T('透视：按此列分组', 'Pivot: group by this column'), fn: function () { pivotGroupBy(c); } },
+    { label: T('隐藏此列', 'Hide this column'), disabled: state.vcols.length <= 1, fn: function () { state.hidden.add(c); columnsVisibilityChanged(); } }
+  ];
+  openMenu(items, { x: e.clientX, y: e.clientY });
+}
+
+/* ---- per-file memory (user storage): filters and the pivot layout ---- */
+const STORE_KEY = 'lens.files.v1';
+const STORE_MAX_FILES = 80;
+let persistTimer = 0, persistReady = false, lastPersistSig = null;
+function storeApi() {
+  try { return window.space && space.storage && typeof space.storage.get === 'function' ? space.storage : null; } catch (e) { return null; }
+}
+function colRef(c) { return { name: cellStr(state.header[c]), ci: c }; }
+function resolveCol(ref) {
+  if (!ref || typeof ref !== 'object') return -1;
+  const ci = Number(ref.ci);
+  if (typeof ref.name === 'string') {
+    if (ci >= 0 && cellStr(state.header[ci]) === ref.name) return ci;
+    if (ref.name !== '') { const i = state.header.indexOf(ref.name); if (i >= 0) return i; }
+    return -1;
+  }
+  return ci >= 0 && ci < state.header.length ? ci : -1;
+}
+function snapshotFile() {
+  const pv = state.pivot;
+  const out = { t: Date.now() };
+  if (state.filters.length) {
+    out.f = {
+      mode: state.fmode,
+      items: state.filters.filter(function (f) { return CORE.filterComplete(f); }).map(function (f) {
+        const o = { col: colRef(f.ci), op: f.op };
+        if (f.v !== undefined) o.v = cellStr(f.v).slice(0, 500);
+        if (f.v2 !== undefined) o.v2 = cellStr(f.v2).slice(0, 500);
+        if (f.list) o.list = f.list.slice(0, 500).map(function (x) { return cellStr(x).slice(0, 200); });
+        return o;
+      })
+    };
+  }
+  if (pv.touched) {
+    out.p = {
+      rows: pv.rows.filter(function (c) { return c >= 0; }).map(colRef),
+      col: pv.col >= 0 ? colRef(pv.col) : null,
+      measures: pv.measures.map(function (m) { return { agg: m.agg, col: m.col >= 0 ? colRef(m.col) : null }; })
+    };
+  }
+  return out.f || out.p ? out : null;
+}
+function schedulePersist() {
+  if (!persistReady) return;
+  clearTimeout(persistTimer);
+  persistTimer = setTimeout(persistNow, 600);
+}
+async function persistNow() {
+  const st = storeApi();
+  if (!st) return;
+  const name = baseName();
+  try {
+    let all = await st.get(STORE_KEY, { scope: 'user' });
+    if (!all || typeof all !== 'object' || !all.files) all = { v: 1, files: {} };
+    const snap = snapshotFile();
+    const sig = snap ? JSON.stringify([snap.f, snap.p]) : '';
+    if (sig === lastPersistSig) return;
+    if (snap) all.files[name] = snap; else if (all.files[name]) delete all.files[name]; else { lastPersistSig = sig; return; }
+    let names = Object.keys(all.files);
+    if (names.length > STORE_MAX_FILES) {
+      names.sort(function (a, b) { return (all.files[b].t || 0) - (all.files[a].t || 0); });
+      names.slice(STORE_MAX_FILES).forEach(function (k) { delete all.files[k]; });
+    }
+    // stay well under the 256 KB value limit
+    while (JSON.stringify(all).length > 200000) {
+      names = Object.keys(all.files).filter(function (k) { return k !== name; });
+      if (!names.length) { delete all.files[name]; break; }
+      names.sort(function (a, b) { return (all.files[a].t || 0) - (all.files[b].t || 0); });
+      delete all.files[names[0]];
+    }
+    await st.set(STORE_KEY, all, { scope: 'user' });
+    lastPersistSig = sig;
+  } catch (e) { /* storage is a convenience; never block the page on it */ }
+}
+async function restoreFile() {
+  try { return await restoreFileInner(); }
+  finally { persistReady = true; const s = snapshotFile(); lastPersistSig = s ? JSON.stringify([s.f, s.p]) : lastPersistSig; }
+}
+async function restoreFileInner() {
+  const st = storeApi();
+  if (!st || !state.header.length) return false;
+  let entry = null;
+  try {
+    const all = await st.get(STORE_KEY, { scope: 'user' });
+    entry = all && all.files ? all.files[baseName()] : null;
+  } catch (e) { return false; }
+  lastPersistSig = '';
+  if (!entry || typeof entry !== 'object') return false;
+  let restored = 0, dropped = 0;
+  if (entry.f && Array.isArray(entry.f.items)) {
+    state.fmode = entry.f.mode === 'or' ? 'or' : 'and';
+    const list = [];
+    for (const it of entry.f.items) {
+      const ci = resolveCol(it.col);
+      if (ci < 0 || CORE.FILTER_OPS.indexOf(it.op) < 0) { dropped++; continue; }
+      const f = { id: ++filterSeq, ci: ci, op: it.op };
+      if (it.v !== undefined) f.v = String(it.v);
+      if (it.v2 !== undefined) f.v2 = String(it.v2);
+      if (Array.isArray(it.list)) f.list = it.list.map(String);
+      if (!CORE.filterComplete(f)) { dropped++; continue; }
+      list.push(f);
+    }
+    state.filters = list;
+    restored = list.length;
+  }
+  if (entry.p) {
+    const pv = state.pivot;
+    const rows = (entry.p.rows || []).map(resolveCol).filter(function (c) { return c >= 0; }).slice(0, 2);
+    if (rows.length) {
+      pv.rows = [rows[0], rows[1] !== undefined ? rows[1] : -1];
+      pv.col = entry.p.col ? resolveCol(entry.p.col) : -1;
+      const ms = [];
+      for (const mm of entry.p.measures || []) {
+        if (['count', 'sum', 'avg', 'min', 'max', 'distinct'].indexOf(mm.agg) < 0) continue;
+        const c = mm.col ? resolveCol(mm.col) : -1;
+        if (c < 0 && mm.agg !== 'count') continue;
+        ms.push({ agg: mm.agg, col: c });
+      }
+      pv.measures = ms.length ? ms.slice(0, 3) : [{ agg: 'count', col: -1 }];
+      pv.touched = true;
+    }
+  }
+  filtersChanged(true);
+  if (restored || dropped) {
+    toast(dropped
+      ? T('已恢复 ' + restored + ' 个筛选条件（' + dropped + ' 个的列已不存在）', 'Restored ' + restored + ' filters (' + dropped + ' referred to missing columns)')
+      : T('已恢复上次的 ' + restored + ' 个筛选条件', 'Restored your ' + restored + ' filters from last time'));
+  }
+  return true;
 }
 
 /* ==========================================================================
@@ -1541,15 +2662,15 @@ function insertRowAt(ri, after) {
   const row = new Array(state.header.length).fill('');
   applyOp({ t: 'insrow', ri: at, row: row }, 1);
   pushOp({ t: 'insrow', ri: at, row: row });
+  // a new blank row may not match the search or the filters: keep it in view
+  // anyway (by identity, so later row shifts do not matter)
+  if (narrowed()) state.forceShow.add(row);
   afterStructural();
-  // a new blank row may not match the search; show it anyway by clearing it
-  if (state.posOf[at] < 0 && state.filter) setFilter('');
   if (state.vcols.length) startEdit(at, state.vcols[0]);
 }
 
 function addRow() {
   if (!canEdit() || !state.header.length || state.saving) return;
-  if (state.filter) { state.filter = ''; $('filter').value = ''; }
   if (state.sortCol >= 0) { state.sortCol = -1; state.sortDir = 1; }
   insertRowAt(state.rows.length, 0);
 }
@@ -1578,6 +2699,15 @@ function shiftCols(ci, delta) {
   const ch = state.chart;
   if (ch.x >= 0) ch.x = Math.max(0, mapIdx(ch.x));
   if (ch.y >= 0) ch.y = mapIdx(ch.y);
+  const nf = [];
+  for (const f of state.filters) { const m = mapIdx(f.ci); if (m >= 0) { f.ci = m; nf.push(f); } }
+  if (nf.length !== state.filters.length) { state.filters = nf; }
+  filtersChanged(true);
+  const pv = state.pivot;
+  pv.rows = pv.rows.map(function (c) { return c >= 0 ? mapIdx(c) : -1; });
+  if (pv.col >= 0) pv.col = mapIdx(pv.col);
+  pv.measures = pv.measures.filter(function (m) { if (m.col < 0) return true; m.col = mapIdx(m.col); return m.col >= 0; });
+  if (pv.sort.by === 'value') pv.sort = { by: 'label', dir: 1 };
   const ed = new Set();
   state.edited.forEach(function (key) {
     const p = key.split(':'); const m = mapIdx(Number(p[1]));
@@ -1671,6 +2801,7 @@ function newTable() {
 /* ---- columns menu ---- */
 function openColumnsMenu(anchor) {
   const m = $('menu');
+  m.className = 'menu'; m.setAttribute('role', 'menu');
   m.textContent = '';
   const head = document.createElement('div');
   head.className = 'm-head';
@@ -1764,6 +2895,7 @@ function columnsVisibilityChanged() {
   state.vcols = [];
   for (let c = 0; c < state.header.length; c++) if (!state.hidden.has(c)) state.vcols.push(c);
   state.search = new Array(state.rows.length);
+  if (state.filter.trim()) bumpData();
   if (state.sel && state.sel.c >= 0 && state.hidden.has(state.sel.c)) state.sel = null;
   renderTable();
 }
@@ -1772,6 +2904,7 @@ function columnsVisibilityChanged() {
 let menuOpenedAt = 0;
 function openMenu(items, at) {
   const m = $('menu');
+  m.className = 'menu'; m.setAttribute('role', 'menu');
   m.textContent = '';
   for (const it of items) {
     if (it === '-') { const s = document.createElement('div'); s.className = 'm-sep'; m.appendChild(s); continue; }
@@ -1803,11 +2936,11 @@ function showMenuAt(at) {
   m.style.left = x + 'px'; m.style.top = y + 'px';
   menuOpenedAt = Date.now();
 }
-function closeMenu() { $('menu').hidden = true; }
+function closeMenu() { const m = $('menu'); m.hidden = true; m.className = 'menu'; m.setAttribute('role', 'menu'); m.removeAttribute('aria-label'); }
 
 function openMoreMenu(anchor) {
   const any = state.header.length > 0;
-  const filtered = !!state.filter.trim() || state.sortCol >= 0 || state.hidden.size > 0;
+  const filtered = narrowed() || state.sortCol >= 0 || state.hidden.size > 0;
   const items = [
     { label: T('复制为 TSV（可粘贴到 Excel）', 'Copy as TSV (pastes into Excel)'), disabled: !any, fn: function () { copyView('tsv'); } },
     { label: T('复制为 CSV', 'Copy as CSV'), disabled: !any, fn: function () { copyView('csv'); } },
@@ -1998,8 +3131,9 @@ function withExt(name) {
   return name + (m ? m[1] : '.csv');
 }
 
-let modalOk = null;
-function openModal(title, sub, value, okLabel, onOk) {
+let modalOk = null, modalFix = null;
+function openModal(title, sub, value, okLabel, onOk, fix) {
+  modalFix = fix || null;
   $('modal-title').textContent = title;
   $('modal-sub').textContent = sub || '';
   $('modal-input').value = value;
@@ -2021,7 +3155,8 @@ function confirmModal() {
   if (/[\\/]/.test(name)) { toast(T('文件名里不能有斜杠', 'No slashes in the file name')); return; }
   const fn = modalOk;
   closeModal();
-  if (fn) fn(withExt(name));
+  const fix = modalFix;
+  if (fn) fn(fix ? fix(name) : withExt(name));
 }
 
 function openSaveAs(prefill) {
@@ -2036,7 +3171,7 @@ function openExport(prefill) {
   const rows = viewRows();
   const cols = state.vcols.slice();
   openModal(T('导出当前视图', 'Export this view'),
-    T('按当前的搜索、排序和显示的列，写出 ' + rows.length + ' 行 × ' + cols.length + ' 列到新文件。', 'Writes ' + rows.length + ' rows × ' + cols.length + ' columns, as searched, sorted and shown now, to a new file.'),
+    T('按当前的筛选、搜索、排序和显示的列，写出 ' + rows.length + ' 行 × ' + cols.length + ' 列到新文件。', 'Writes ' + rows.length + ' rows × ' + cols.length + ' columns, as filtered, searched, sorted and shown now, to a new file.'),
     prefill || copyName('-导出', '-export'), T('导出', 'Export'),
     function (name) { performSave({ asNew: name, rows: rows, cols: cols }); });
 }
@@ -2045,9 +3180,13 @@ function openExport(prefill) {
  * Charts (follow the search: with a filter on, they use the matching rows)
  * ========================================================================== */
 function analysisRows() {
-  if (!state.filter.trim()) return state.rows;
-  computeView();
-  return state.viewIdx.map(function (i) { return state.rows[i]; });
+  if (!narrowed()) return state.rows;
+  const idx = matchIdx();
+  return idx.map(function (i) { return state.rows[i]; });
+}
+function analysisIdx() {
+  if (!narrowed()) { const n = state.rows.length, a = new Array(n); for (let i = 0; i < n; i++) a[i] = i; return a; }
+  return matchIdx();
 }
 
 function rebuildChartControls() {
@@ -2084,7 +3223,7 @@ function chartData() {
   let items = raw.map(function (g) { return { key: g.key === '' ? emptyLabel : g.key, value: g.value, count: g.count }; });
   const total = items.length;
   const notes = [];
-  if (state.filter.trim()) notes.push(T('基于筛选后的 ' + rows.length + ' 行', 'from ' + rows.length + ' matching rows'));
+  if (narrowed()) notes.push(T('基于筛选后的 ' + rows.length + ' 行', 'from ' + rows.length + ' matching rows'));
   if (c.type === 'line') {
     const num = function (it) { return CORE.parseNumber(it.key); };
     const allNumeric = items.every(function (it) { return !Number.isNaN(num(it)); });
@@ -2118,12 +3257,14 @@ function drawChart() {
   const data = chartData();
   const wrap = $('chart-wrap');
   const W = Math.max(280, Math.floor(wrap.clientWidth - 28) || 640);
+  state.chartHasData = !!(data && data.items.length);
+  $('btn-chart-export').disabled = !state.chartHasData;
   if (!data || !data.items.length) {
     svg.setAttribute('width', W);
     svg.setAttribute('height', 140);
     svg.setAttribute('viewBox', '0 0 ' + W + ' 140');
     svg.appendChild(svgEl('text', { x: W / 2, y: 70, 'text-anchor': 'middle', 'dominant-baseline': 'middle', class: 'tick' },
-      state.filter.trim() ? T('没有匹配的行可以画', 'No matching rows to chart') : T('没有可以画的数据', 'Nothing to chart yet')));
+      narrowed() ? T('没有匹配的行可以画', 'No matching rows to chart') : T('没有可以画的数据', 'Nothing to chart yet')));
     return;
   }
   $('chart-note').textContent = data.note;
@@ -2282,6 +3423,781 @@ function drawDonut(svg, data, W) {
   });
 }
 
+
+/* ==========================================================================
+ * Pivot table (follows the filters and the search, like charts and stats)
+ * ========================================================================== */
+const PV_AGGS = ['count', 'sum', 'avg', 'min', 'max', 'distinct'];
+function aggName(a) {
+  switch (a) {
+    case 'count': return T('计数', 'Count');
+    case 'sum': return T('求和', 'Sum');
+    case 'avg': return T('平均', 'Average');
+    case 'min': return T('最小', 'Min');
+    case 'max': return T('最大', 'Max');
+    case 'distinct': return T('去重计数', 'Distinct');
+  }
+  return a;
+}
+function measureLabel(m) {
+  if (m.agg === 'count' && m.col < 0) return T('行数', 'Rows');
+  return aggName(m.agg) + ' · ' + (m.col >= 0 && m.col < state.header.length ? headName(m.col) : '?');
+}
+function resetPivot() {
+  const pv = state.pivot, cols = state.header.length;
+  pv.rows = [-1, -1]; pv.col = -1; pv.measures = []; pv.sort = { by: 'label', dir: 1 }; pv.shown = 500; pv.touched = false;
+  if (!cols) return;
+  let r = pickGroupCol();
+  if (r < 0) r = 0;
+  pv.rows = [r, -1];
+  const y = pickValueCol([r]);
+  pv.measures = y >= 0 ? [{ agg: 'sum', col: y }, { agg: 'count', col: -1 }] : [{ agg: 'count', col: -1 }];
+}
+function clampPivot() {
+  const pv = state.pivot, cols = state.header.length;
+  const ok = function (c) { return c >= 0 && c < cols; };
+  if (!cols) return;
+  if (!ok(pv.rows[0])) { if (ok(pv.rows[1])) pv.rows = [pv.rows[1], -1]; else { resetPivot(); return; } }
+  if (!ok(pv.rows[1]) || pv.rows[1] === pv.rows[0]) pv.rows[1] = -1;
+  if (!ok(pv.col) || pv.rows.indexOf(pv.col) >= 0) pv.col = -1;
+  pv.measures = pv.measures.filter(function (m) { return PV_AGGS.indexOf(m.agg) >= 0 && (m.col < 0 ? m.agg === 'count' : ok(m.col)); }).slice(0, 3);
+  if (!pv.measures.length) pv.measures = [{ agg: 'count', col: -1 }];
+  if (pv.sort.by === 'value') {
+    const w = pv.col >= 0 ? null : 0;
+    if (pv.sort.m >= pv.measures.length || (w === 0 && pv.sort.col !== 0)) pv.sort = { by: 'label', dir: 1 };
+  }
+}
+function pivotGroupBy(c) {
+  const pv = state.pivot;
+  if (!pv.measures.length) resetPivot();
+  pv.rows = [c, -1];
+  if (pv.col === c) pv.col = -1;
+  pv.measures = pv.measures.filter(function (m) { return m.col !== c || m.agg === 'distinct' || m.agg === 'count'; });
+  pv.sort = { by: 'label', dir: 1 };
+  pv.touched = true;
+  clampPivot();
+  schedulePersist();
+  setTab('pivot');
+}
+function pivotChanged() {
+  const pv = state.pivot;
+  pv.touched = true;
+  pv.shown = 500;
+  clampPivot();
+  state.pvCache = null;
+  schedulePersist();
+  renderPivot();
+}
+
+function colOptions(sel, withNone, noneLabel, exclude, value, numFirst) {
+  sel.textContent = '';
+  if (withNone) sel.appendChild(new Option(noneLabel, '-1'));
+  state.header.forEach(function (_, c) {
+    if (exclude && exclude.indexOf(c) >= 0) return;
+    sel.appendChild(new Option((numFirst && state.numeric[c] ? '# ' : '') + headName(c), String(c)));
+  });
+  sel.value = String(value);
+  if (sel.value !== String(value) && sel.options.length) sel.selectedIndex = 0;
+}
+
+function rebuildPivotControls() {
+  const pv = state.pivot;
+  $('pv-lbl-rows').textContent = T('行', 'Rows');
+  $('pv-lbl-col').textContent = T('列', 'Columns');
+  $('pv-lbl-val').textContent = T('值', 'Values');
+  $('pv-copy').innerHTML = '';
+  $('pv-copy').appendChild(document.createTextNode(T('复制', 'Copy')));
+  const caret = document.createElement('span'); caret.className = 'caret'; caret.textContent = '▼';
+  $('pv-copy').appendChild(caret);
+  $('pv-copy').title = T('复制透视表为 Markdown 或 TSV', 'Copy the pivot as Markdown or TSV');
+  $('pv-md').textContent = T('→ 输入框', '→ composer');
+  $('pv-md').title = T('把透视表（最多 ' + MD_CAP + ' 行）转成 Markdown 填进会话输入框，不会自动发送', 'Put the pivot (up to ' + MD_CAP + ' rows) into the chat composer as Markdown; nothing is sent');
+  if (!state.header.length) return;
+  colOptions($('pv-r1'), false, '', null, pv.rows[0]);
+  $('pv-r1').setAttribute('aria-label', T('行分组 1', 'Row group 1'));
+  colOptions($('pv-r2'), true, T('（不再分组）', '(no 2nd level)'), [pv.rows[0]], pv.rows[1]);
+  $('pv-r2').setAttribute('aria-label', T('行分组 2', 'Row group 2'));
+  colOptions($('pv-col'), true, T('（不拆分）', '(no split)'), [pv.rows[0], pv.rows[1]], pv.col);
+  $('pv-col').setAttribute('aria-label', T('按列拆分', 'Split columns by'));
+  const box = $('pv-meas-box');
+  while (box.children.length > 1) box.removeChild(box.lastChild);
+  pv.measures.forEach(function (m, i) {
+    const wrap = document.createElement('span');
+    wrap.className = 'pv-meas';
+    const a = document.createElement('select');
+    a.setAttribute('aria-label', T('统计方式', 'Aggregation'));
+    PV_AGGS.forEach(function (g) { a.appendChild(new Option(aggName(g), g)); });
+    a.value = m.agg;
+    const c = document.createElement('select');
+    c.setAttribute('aria-label', T('数值列', 'Value column'));
+    if (m.agg === 'count') colOptions(c, true, T('（行）', '(rows)'), null, m.col, true);
+    else colOptions(c, false, '', null, m.col, true);
+    a.addEventListener('change', function () {
+      m.agg = a.value;
+      if (m.agg !== 'count' && m.col < 0) {
+        let y = -1;
+        if (m.agg !== 'distinct') for (let k = 0; k < state.header.length; k++) if (state.numeric[k] && pv.rows.indexOf(k) < 0) { y = k; break; }
+        if (y < 0) for (let k = 0; k < state.header.length; k++) if (pv.rows.indexOf(k) < 0) { y = k; break; }
+        m.col = y < 0 ? 0 : y;
+      }
+      pivotChanged();
+    });
+    c.addEventListener('change', function () { m.col = Number(c.value); pivotChanged(); });
+    wrap.appendChild(a); wrap.appendChild(c);
+    if (pv.measures.length > 1) {
+      const x = document.createElement('button');
+      x.className = 'icon-btn'; x.textContent = '×';
+      x.title = T('去掉这个值', 'Remove this value');
+      x.addEventListener('click', function () { pv.measures.splice(i, 1); if (pv.sort.by === 'value') pv.sort = { by: 'label', dir: 1 }; pivotChanged(); });
+      wrap.appendChild(x);
+    }
+    box.appendChild(wrap);
+  });
+  if (pv.measures.length < 3) {
+    const add = document.createElement('button');
+    add.className = 'link-btn';
+    add.textContent = T('＋ 值', '+ Value');
+    add.title = T('再加一个统计值（最多 3 个）', 'Add another value (up to 3)');
+    add.addEventListener('click', function () {
+      let y = -1;
+      const used = pv.measures.map(function (m) { return m.col; });
+      for (let k = 0; k < state.header.length; k++) if (state.numeric[k] && pv.rows.indexOf(k) < 0 && used.indexOf(k) < 0) { y = k; break; }
+      pv.measures.push(y >= 0 ? { agg: 'sum', col: y } : { agg: 'count', col: -1 });
+      pivotChanged();
+    });
+    box.appendChild(add);
+  }
+}
+
+function computePivot() {
+  const pv = state.pivot;
+  const sig = state.dataVer + '|' + state.fsig + '|' + state.filter.trim().toLowerCase() + '|' + JSON.stringify([pv.rows, pv.col, pv.measures]);
+  if (state.pvCache && state.pvCache.sig === sig) return state.pvCache;
+  const t0 = Date.now();
+  const res = CORE.pivot(state.rows, analysisIdx(), { rows: pv.rows, col: pv.col, measures: pv.measures, maxCols: 40 }, numCol, collator());
+  state.pvCache = { sig: sig, res: res, ms: Date.now() - t0, orderSig: '', order: null };
+  return state.pvCache;
+}
+function pivotOrderCached(cache) {
+  const s = JSON.stringify(state.pivot.sort);
+  if (cache.orderSig !== s) { cache.order = CORE.pivotOrder(cache.res, state.pivot.sort, collator()); cache.orderSig = s; }
+  return cache.order;
+}
+function pivotLabels(res) {
+  return {
+    rowNames: res.rowCols.map(headName),
+    measure: function (m) { return measureLabel(res.measures[m]); },
+    total: T('总计', 'Total'), grand: T('总计', 'Grand total'),
+    sub: function (k) { return k + T(' 小计', ' subtotal'); },
+    empty: T('（空）', '(empty)'), other: T('其他', 'Other')
+  };
+}
+function fmtPV(v, agg) {
+  if (v === null || v === undefined || !isFinite(v)) return '';
+  if (agg === 'count' || agg === 'distinct') return v.toLocaleString('en-US');
+  const a = Math.abs(v);
+  if (a >= 1e15) return v.toExponential(3);
+  if (Number.isInteger(v)) return v.toLocaleString('en-US');
+  if (a < 0.01) return Number(v.toPrecision(3)).toString();
+  return v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+function colKeyLabel(res, c) {
+  if (c === res.totCol && res.split) return T('总计', 'Total');
+  if (c >= res.colKeys.length) return T('其他', 'Other');
+  return res.colKeys[c] === '' ? T('（空）', '(empty)') : res.colKeys[c];
+}
+
+function pivotSortBy(by, col, m) {
+  const s = state.pivot.sort;
+  if (by === 'label') state.pivot.sort = { by: 'label', dir: s.by === 'label' ? -s.dir : 1 };
+  else if (s.by === 'value' && s.col === col && s.m === m) {
+    if (s.dir < 0) state.pivot.sort = { by: 'value', col: col, m: m, dir: 1 };
+    else state.pivot.sort = { by: 'label', dir: 1 };
+  } else state.pivot.sort = { by: 'value', col: col, m: m, dir: -1 };
+  renderPivot();
+}
+
+function renderPivot() {
+  const wrap = $('pv-wrap');
+  const note = $('pv-note');
+  wrap.textContent = '';
+  note.textContent = '';
+  rebuildPivotControls();
+  if (!state.header.length) return;
+  clampPivot();
+  const pv = state.pivot;
+  let cache = computePivot();
+  let res = cache.res;
+  if (pv.sort.by === 'value' && !(pv.sort.col >= 0 && pv.sort.col < res.W && pv.sort.m < res.measures.length)) pv.sort = { by: 'label', dir: 1 };
+  const notes = [];
+  if (narrowed()) notes.push(narrowNote(res.n));
+  if (res.other) notes.push(T('「' + headName(res.colCol) + '」有 ' + res.colValues + ' 个不同值，只拆出最常见的 40 个，其余并入「其他」',
+    '“' + headName(res.colCol) + '” has ' + res.colValues + ' values; the 40 most common get their own column, the rest go to “Other”'));
+  res.measures.forEach(function (m) {
+    if ((m.agg === 'sum' || m.agg === 'avg' || m.agg === 'min' || m.agg === 'max') && m.col >= 0 && !state.numeric[m.col])
+      notes.push(T('「' + headName(m.col) + '」不是数字列，只统计能读成数字的值', '“' + headName(m.col) + '” is not numeric; only values that read as numbers count'));
+  });
+  if (!res.n) {
+    note.textContent = notes.join(' · ');
+    const e = document.createElement('div');
+    e.className = 'pv-empty';
+    e.textContent = narrowed() ? T('没有符合筛选条件的行', 'No rows match the filters') : T('还没有数据行', 'No data rows yet');
+    if (hasConds()) {
+      const b = document.createElement('div');
+      const btn = document.createElement('button');
+      btn.className = 'btn small'; btn.textContent = T('清除筛选条件', 'Clear filters');
+      btn.addEventListener('click', clearFilters);
+      b.appendChild(btn); e.appendChild(b);
+    }
+    wrap.appendChild(e);
+    return;
+  }
+  const order = pivotOrderCached(cache);
+  const M = res.measures.length;
+  const multi = M > 1;
+  const valueCols = []; // [colIndex, m]
+  if (res.split) {
+    for (let c = 0; c < res.nC; c++) for (let m = 0; m < M; m++) valueCols.push([c, m]);
+    for (let m = 0; m < M; m++) valueCols.push([res.totCol, m]);
+  } else for (let m = 0; m < M; m++) valueCols.push([0, m]);
+  const perRow = res.rowCols.length + valueCols.length;
+  const cap = Math.max(100, Math.min(pv.shown, Math.floor(30000 / perRow)));
+  const shown = Math.min(order.length, cap);
+  const L = res.leafKeys.length;
+  notes.push(T(L.toLocaleString() + ' 组', L.toLocaleString() + ' groups') + (shown < order.length ? T('，显示前 ' + shown + ' 行', ', showing the first ' + shown + ' rows') : '')
+    + T(' · 双击数值查看明细', ' · double-click a number to see its rows'));
+  note.textContent = notes.join(' · ');
+
+  const table = document.createElement('table');
+  table.className = 'pv';
+  const thead = document.createElement('thead');
+  const s = pv.sort;
+  const mark = function (th, on, dir) {
+    if (!on) return;
+    const sp = document.createElement('span'); sp.className = 'sort-mark'; sp.textContent = dir > 0 ? '▲' : '▼'; th.appendChild(sp);
+  };
+  const sortTh = function (th, fn, label) {
+    th.classList.add('sortable');
+    th.tabIndex = 0;
+    th.title = label + ' · ' + T('点击排序', 'click to sort');
+    th.addEventListener('click', fn);
+    th.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(); } });
+  };
+  const twoRow = res.split && multi;
+  const tr1 = document.createElement('tr');
+  const tr2 = twoRow ? document.createElement('tr') : null;
+  if (tr2) tr2.className = 'h2';
+  res.rowCols.forEach(function (c, i) {
+    const th = document.createElement('th');
+    th.className = 'lab' + (i === 0 ? ' stick' : '');
+    th.textContent = headName(c);
+    if (twoRow) th.rowSpan = 2;
+    mark(th, s.by === 'label' && i === res.rowCols.length - 1, s.dir);
+    sortTh(th, function () { pivotSortBy('label'); }, headName(c));
+    tr1.appendChild(th);
+  });
+  if (twoRow) {
+    const groups = [];
+    for (let c = 0; c < res.nC; c++) groups.push(c);
+    groups.push(res.totCol);
+    groups.forEach(function (c) {
+      const th = document.createElement('th');
+      th.className = 'grp' + (c === res.totCol ? ' tot' : '');
+      th.colSpan = M;
+      th.textContent = colKeyLabel(res, c);
+      th.title = th.textContent;
+      tr1.appendChild(th);
+      for (let m = 0; m < M; m++) {
+        const th2 = document.createElement('th');
+        if (c === res.totCol) th2.className = 'tot';
+        th2.textContent = measureLabel(res.measures[m]);
+        mark(th2, s.by === 'value' && s.col === c && s.m === m, s.dir);
+        sortTh(th2, function () { pivotSortBy('value', c, m); }, colKeyLabel(res, c) + ' · ' + measureLabel(res.measures[m]));
+        tr2.appendChild(th2);
+      }
+    });
+  } else {
+    valueCols.forEach(function (cm) {
+      const th = document.createElement('th');
+      const label = res.split ? colKeyLabel(res, cm[0]) : measureLabel(res.measures[cm[1]]);
+      th.textContent = label;
+      if (res.split && cm[0] === res.totCol) th.classList.add('tot');
+      mark(th, s.by === 'value' && s.col === cm[0] && s.m === cm[1], s.dir);
+      sortTh(th, function () { pivotSortBy('value', cm[0], cm[1]); }, res.split ? label + ' · ' + measureLabel(res.measures[cm[1]]) : label);
+      tr1.appendChild(th);
+    });
+  }
+  thead.appendChild(tr1);
+  if (tr2) thead.appendChild(tr2);
+  table.appendChild(thead);
+
+  const tbody = document.createElement('tbody');
+  const emptyL = T('（空）', '(empty)');
+  let prevGroup = -1;
+  const addValues = function (tr, ent) {
+    for (const cm of valueCols) {
+      const td = document.createElement('td');
+      const v = res.value(ent, cm[0], cm[1]);
+      td.textContent = fmtPV(v, res.measures[cm[1]].agg);
+      td.className = 'v' + (v === null ? ' blank' : '') + (res.split && cm[0] === res.totCol ? ' tot' : '');
+      td.dataset.col = cm[0];
+      tr.appendChild(td);
+    }
+  };
+  for (let k = 0; k < shown; k++) {
+    const it = order[k];
+    const tr = document.createElement('tr');
+    if (it.t === 'leaf') {
+      const keys = res.leafKeys[it.li];
+      tr.dataset.li = it.li;
+      keys.forEach(function (key, i) {
+        const td = document.createElement('td');
+        td.className = 'lab' + (i === 0 ? ' stick' : '');
+        td.textContent = key === '' ? emptyL : key;
+        td.title = td.textContent;
+        if (i === 0 && res.two) {
+          const g = res.leafGroup[it.li];
+          if (g === prevGroup) td.classList.add('cont');
+          prevGroup = g;
+        }
+        if (i === keys.length - 1) {
+          td.tabIndex = 0;
+          td.title = td.textContent + ' · ' + T('回车查看明细', 'Enter to see its rows');
+        }
+        tr.appendChild(td);
+      });
+      addValues(tr, it.li);
+    } else {
+      const g = res.groups[it.g];
+      tr.className = 'sub';
+      tr.dataset.g = it.g;
+      const td = document.createElement('td');
+      td.className = 'lab stick';
+      td.textContent = (g.key === '' ? emptyL : g.key) + T(' 小计', ' subtotal');
+      tr.appendChild(td);
+      tr.appendChild(document.createElement('td')).className = 'lab';
+      addValues(tr, g.ent);
+      prevGroup = -1;
+    }
+    tbody.appendChild(tr);
+  }
+  if (shown < order.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = perRow;
+    td.className = 'lab';
+    td.style.textAlign = 'center';
+    const b = document.createElement('button');
+    b.className = 'btn small';
+    b.textContent = T('再显示 ' + Math.min(1000, order.length - shown) + ' 行（还有 ' + (order.length - shown) + ' 行）', 'Show ' + Math.min(1000, order.length - shown) + ' more (' + (order.length - shown) + ' left)');
+    b.addEventListener('click', function () { const sc = $('pv-wrap').scrollTop; pv.shown = shown + 1000; renderPivot(); $('pv-wrap').scrollTop = sc; });
+    td.appendChild(b); tr.appendChild(td); tbody.appendChild(tr);
+  }
+  const gtr = document.createElement('tr');
+  gtr.className = 'grand';
+  gtr.dataset.grand = '1';
+  res.rowCols.forEach(function (_, i) {
+    const td = document.createElement('td');
+    td.className = 'lab' + (i === 0 ? ' stick' : '');
+    td.textContent = i === 0 ? T('总计', 'Grand total') : '';
+    gtr.appendChild(td);
+  });
+  addValues(gtr, res.grandEnt);
+  tbody.appendChild(gtr);
+  table.appendChild(tbody);
+  wrap.appendChild(table);
+  if (twoRow) { const h = tr1.offsetHeight; if (h) table.style.setProperty('--pv-h1', h + 'px'); }
+}
+
+// Double-click a number (or Enter on a row label): show those rows in the table.
+function pivotDrill(target) {
+  const cache = state.pvCache;
+  if (!cache) return;
+  const res = cache.res;
+  const tr = target.closest('tr');
+  if (!tr) return;
+  const conds = [];
+  const keyCond = function (ci, key) { return key === '' ? { ci: ci, op: 'empty' } : { ci: ci, op: 'in', list: [key] }; };
+  if (tr.dataset.li !== undefined) {
+    const keys = res.leafKeys[Number(tr.dataset.li)];
+    keys.forEach(function (k, i) { conds.push(keyCond(res.rowCols[i], k)); });
+  } else if (tr.dataset.g !== undefined) {
+    conds.push(keyCond(res.rowCols[0], res.groups[Number(tr.dataset.g)].key));
+  } else if (!tr.dataset.grand) return;
+  const td = target.closest('td.v');
+  if (td && res.split) {
+    const c = Number(td.dataset.col);
+    if (c < res.colKeys.length) conds.push(keyCond(res.colCol, res.colKeys[c]));
+    else if (c !== res.totCol) { toast(T('「其他」列合并了多个值，不能直接查看明细', '“Other” merges many values, so it has no single set of rows')); return; }
+  }
+  if (!conds.length) { setTab('table'); return; }
+  if (state.fmode === 'or' && state.filters.length > 1) {
+    toast(T('现在是「满足任一」，请先切换为「满足全部」再查看明细', 'Switch the filters to “match all” first to drill down'));
+    return;
+  }
+  const same = function (a, b) { return a.ci === b.ci && a.op === b.op && JSON.stringify(a.list || null) === JSON.stringify(b.list || null); };
+  for (const c of conds) if (!state.filters.some(function (f) { return same(f, c); })) { c.id = ++filterSeq; state.filters.push(c); }
+  state.fmode = 'and';
+  state.tab = 'table';
+  filtersChanged();
+  toast(T('已按透视格子筛选 · 可在上方条件里去掉', 'Filtered to that cell · remove the conditions above to go back'));
+}
+
+function openPivotCopyMenu(anchor) {
+  openMenu([
+    { label: T('复制为 Markdown', 'Copy as Markdown'), fn: function () { copyPivot('md'); } },
+    { label: T('复制为 TSV（可粘贴到 Excel）', 'Copy as TSV (pastes into Excel)'), fn: function () { copyPivot('tsv'); } }
+  ], anchor);
+}
+function pivotText(kind, maxRows) {
+  const cache = computePivot();
+  const res = cache.res;
+  const mat = CORE.pivotMatrix(res, pivotOrderCached(cache), pivotLabels(res));
+  const aggOf = function (i) { return res.measures[mat.cols[i][1]].agg; };
+  let body = mat.body;
+  let cut = false;
+  if (maxRows && body.length - 1 > maxRows) { body = body.slice(0, maxRows).concat([body[body.length - 1]]); cut = true; }
+  let text;
+  if (kind === 'tsv') {
+    const lines = [CORE.tsvLine(mat.head)];
+    for (const r of body) {
+      const labels = r.t === 'leaf' ? r.labels : r.labels;
+      lines.push(CORE.tsvLine(labels.concat(r.values.map(CORE.numOut))));
+    }
+    text = lines.join('\n');
+  } else {
+    const esc = function (s) { return String(s).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r\n|\r|\n/g, ' '); };
+    const nl = res.rowCols.length;
+    const lines = ['| ' + mat.head.map(esc).join(' | ') + ' |',
+      '| ' + mat.head.map(function (_, i) { return i < nl ? '---' : '---:'; }).join(' | ') + ' |'];
+    for (const r of body) {
+      const vals = r.values.map(function (v, i) { return v === null ? '' : fmtPV(v, aggOf(i)).replace(/,/g, ''); });
+      let labels = r.labels.map(esc);
+      if (r.t !== 'leaf') labels = labels.map(function (l) { return l ? '**' + l + '**' : l; });
+      lines.push('| ' + labels.concat(vals).join(' | ') + ' |');
+    }
+    text = lines.join('\n');
+  }
+  return { text: text, rows: mat.body.length - 1, cut: cut, res: res };
+}
+async function copyPivot(kind) {
+  if (!state.header.length) return;
+  const out = pivotText(kind);
+  const ok = await copyText(out.text);
+  toast(ok ? T('已复制透视表：' + out.rows + ' 行', 'Pivot copied: ' + out.rows + ' rows') : T('复制失败：此环境不允许写剪贴板', 'Copy failed: the clipboard is not available here'));
+}
+function pivotTitle(res) {
+  const rows = res.rowCols.map(headName).join(' › ');
+  return T('透视表 ' + baseName() + '：行 = ' + rows + (res.split ? '，列 = ' + headName(res.colCol) : '') + '，值 = ' + res.measures.map(measureLabel).join('、'),
+    'Pivot of ' + baseName() + ': rows = ' + rows + (res.split ? ', columns = ' + headName(res.colCol) : '') + ', values = ' + res.measures.map(measureLabel).join(', '));
+}
+// fillComposer needs a click: only called from the button's click handler.
+async function pivotToComposer() {
+  if (!state.header.length) return;
+  const out = pivotText('md', MD_CAP);
+  const nn = narrowNote(out.res.n);
+  const head = pivotTitle(out.res) + (nn ? '\n' + nn : '') + (out.cut ? T('\n（前 ' + MD_CAP + ' / ' + out.rows + ' 行）', '\n(first ' + MD_CAP + ' of ' + out.rows + ' rows)') : '') + '\n\n';
+  try {
+    if (typeof space.ui.fillComposer !== 'function') throw new Error(T('这个版本的 Mira 不支持', 'not supported by this Mira'));
+    await space.ui.fillComposer(head + out.text + '\n', { mode: 'append' });
+    toast(T('已填入输入框：透视表 ' + Math.min(out.rows, MD_CAP) + ' 行', 'Composer filled: pivot, ' + Math.min(out.rows, MD_CAP) + ' rows'));
+  } catch (e) {
+    const code = e && e.code;
+    toast(code === 'needs_gesture' ? T('请再点一次按钮', 'Press the button again')
+      : T('填入输入框失败：', 'Could not fill the composer: ') + (e && e.message ? e.message : String(e)));
+  }
+}
+
+
+/* ==========================================================================
+ * Chart export: PNG to the clipboard, as a new file next to the CSV (edit
+ * viewers; writeBegin is the first await after the press), or a download.
+ * ========================================================================== */
+function chartReady() { return !!state.chartHasData; }
+function chartTitle() {
+  const c = state.chart;
+  const cols = state.header.length;
+  if (!cols) return baseName();
+  const x = Math.min(Math.max(c.x, 0), cols - 1);
+  const yCol = c.agg === 'count' || c.y < 0 ? -1 : Math.min(c.y, cols - 1);
+  const agg = yCol < 0 ? 'count' : c.agg;
+  const what = agg === 'count' ? T('行数', 'row count') : ({ sum: T('求和', 'sum of'), avg: T('平均', 'average of'), max: T('最大', 'max of'), min: T('最小', 'min of') }[agg] || agg) + T('「' + headName(yCol) + '」', ' ' + headName(yCol));
+  return T('按「' + headName(x) + '」统计' + what, what.charAt(0).toUpperCase() + what.slice(1) + ' by ' + headName(x));
+}
+function chartFileName() {
+  const m = baseName().match(/^(.*?)(\.[A-Za-z0-9]+)?$/);
+  return ((m && m[1]) || 'chart').replace(/[\\/:*?"<>|]/g, '_') + T('-图表', '-chart') + '.png';
+}
+function withPng(name) { return /\.png$/i.test(name) ? name : name.replace(/\.[A-Za-z0-9]{1,5}$/, '') + '.png'; }
+
+// Copy of the chart SVG with every computed style written inline, so it
+// draws the same as an image (theme variables and classes do not travel).
+function inlineSvg(svg) {
+  const clone = svg.cloneNode(true);
+  const src = svg.querySelectorAll('*'), dst = clone.querySelectorAll('*');
+  const props = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-linecap', 'stroke-linejoin',
+    'opacity', 'fill-opacity', 'stroke-opacity', 'font-size', 'font-family', 'font-weight', 'text-anchor', 'dominant-baseline'];
+  for (let i = 0; i < src.length; i++) {
+    if (src[i].tagName.toLowerCase() === 'title') continue;
+    const cs = getComputedStyle(src[i]);
+    let st = '';
+    for (const p of props) { let v = cs.getPropertyValue(p); if (!v) continue; if (p === 'opacity' && src[i].classList.contains('mark')) v = '1'; st += p + ':' + v + ';'; }
+    dst[i].setAttribute('style', st);
+    dst[i].removeAttribute('class');
+  }
+  clone.querySelectorAll('title').forEach(function (t) { t.remove(); });
+  clone.setAttribute('xmlns', SVG_NS);
+  clone.removeAttribute('role');
+  return clone;
+}
+function cssColor(expr, fallback) {
+  const el = document.createElement('span');
+  el.style.color = expr;
+  el.style.display = 'none';
+  document.body.appendChild(el);
+  const v = getComputedStyle(el).color;
+  el.remove();
+  return v || fallback;
+}
+function loadImage(src) {
+  return new Promise(function (resolve, reject) {
+    const img = new Image();
+    img.onload = function () { resolve(img); };
+    img.onerror = function () { reject(new Error(T('图表转图片失败', 'Could not turn the chart into an image'))); };
+    img.src = src;
+  });
+}
+function clipText(ctx, text, maxW) {
+  text = String(text);
+  if (ctx.measureText(text).width <= maxW) return text;
+  let lo = 0, hi = text.length;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (ctx.measureText(text.slice(0, mid) + '…').width <= maxW) lo = mid; else hi = mid - 1; }
+  return text.slice(0, lo) + '…';
+}
+async function renderChartPng() {
+  const svg = $('chart-svg');
+  const W = Number(svg.getAttribute('width')) || 600, H = Number(svg.getAttribute('height')) || 300;
+  const xml = new XMLSerializer().serializeToString(inlineSvg(svg));
+  const img = await loadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml));
+  const bs = getComputedStyle(document.body);
+  const bg = cssColor('var(--background, #ffffff)', '#ffffff');
+  const fg = bs.color || '#111';
+  const muted = cssColor('var(--muted-foreground, #777777)', '#777');
+  const font = bs.fontFamily || 'system-ui, sans-serif';
+  const pad = 20, scale = 2;
+  const title = baseName() + ' — ' + chartTitle();
+  const sub = [narrowNote(), $('chart-note').textContent].filter(Boolean).join(' · ');
+  // legend (donut) laid out in rows
+  const legend = Array.from(document.querySelectorAll('#chart-legend .lg-item')).map(function (el) {
+    return { color: getComputedStyle(el.querySelector('.lg-sw')).backgroundColor, name: el.querySelector('.lg-name').textContent, val: el.querySelector('.lg-val').textContent };
+  });
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  const width = W + pad * 2;
+  ctx.font = '12px ' + font;
+  const rowsL = [];
+  let cur = [], curW = 0;
+  for (const it of legend) {
+    const nameW = Math.min(ctx.measureText(it.name).width, 180);
+    const w = 16 + nameW + 6 + ctx.measureText(it.val).width + 18;
+    if (cur.length && curW + w > W) { rowsL.push({ items: cur, w: curW }); cur = []; curW = 0; }
+    cur.push({ it: it, nameW: nameW, w: w }); curW += w;
+  }
+  if (cur.length) rowsL.push({ items: cur, w: curW });
+  const titleH = 24, subH = sub ? 18 : 0, legendH = rowsL.length ? rowsL.length * 22 + 8 : 0;
+  const height = pad + titleH + subH + 10 + H + legendH + pad;
+  canvas.width = Math.ceil(width * scale);
+  canvas.height = Math.ceil(height * scale);
+  ctx.scale(scale, scale);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, width, height);
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = fg;
+  ctx.font = '600 15px ' + font;
+  ctx.fillText(clipText(ctx, title, W), pad, pad + 16);
+  let y = pad + titleH;
+  if (sub) {
+    ctx.fillStyle = muted;
+    ctx.font = '12px ' + font;
+    ctx.fillText(clipText(ctx, sub, W), pad, y + 10);
+    y += subH;
+  }
+  y += 10;
+  ctx.drawImage(img, pad, y, W, H);
+  y += H + 8;
+  ctx.font = '12px ' + font;
+  for (const row of rowsL) {
+    let x = pad + Math.max(0, (W - row.w) / 2);
+    for (const c of row.items) {
+      ctx.fillStyle = c.it.color;
+      ctx.fillRect(x, y + 5, 10, 10);
+      ctx.fillStyle = fg;
+      ctx.fillText(clipText(ctx, c.it.name, 180), x + 16, y + 14);
+      ctx.fillStyle = muted;
+      ctx.fillText(c.it.val, x + 16 + c.nameW + 6, y + 14);
+      x += c.w;
+    }
+    y += 22;
+  }
+  return await new Promise(function (resolve, reject) {
+    canvas.toBlob(function (b) { if (b) resolve(b); else reject(new Error(T('生成 PNG 失败', 'Could not make the PNG'))); }, 'image/png');
+  });
+}
+function blobToDataUrl(blob) {
+  return new Promise(function (resolve, reject) {
+    const r = new FileReader();
+    r.onload = function () { resolve(r.result); };
+    r.onerror = function () { reject(r.error); };
+    r.readAsDataURL(blob);
+  });
+}
+// Old-style copy of a picture (pastes as an image in most rich editors).
+function copyImageHtml(dataUrl) {
+  const box = document.createElement('div');
+  box.contentEditable = 'true';
+  box.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+  const img = document.createElement('img');
+  img.src = dataUrl;
+  box.appendChild(img);
+  document.body.appendChild(box);
+  const prev = document.activeElement;
+  const range = document.createRange();
+  range.selectNode(img);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  sel.removeAllRanges();
+  box.remove();
+  if (prev && prev.focus) try { prev.focus({ preventScroll: true }); } catch (e) {}
+  return ok;
+}
+function exportFallbackBanner(text, noSave) {
+  const acts = [{ label: T('下载 PNG', 'Download PNG'), primary: true, fn: function () { hideBanner(); downloadChartPng(); } }];
+  if (state.mode === 'edit' && !noSave) acts.push({ label: T('保存为文件…', 'Save as file…'), fn: function () { hideBanner(); openChartSave(); } });
+  acts.push(closeAction());
+  showBanner(text, acts, 'info');
+}
+// Called straight from the click: the clipboard write starts before any await.
+function copyChartImage() {
+  if (!chartReady()) return;
+  const png = renderChartPng();
+  png.catch(function () {});
+  const fallback = async function () {
+    try {
+      const url = await blobToDataUrl(await png);
+      if (copyImageHtml(url)) { toast(T('已复制图表图片', 'Chart image copied')); return; }
+    } catch (e) { /* fall through */ }
+    exportFallbackBanner(T('此环境不允许把图片放进剪贴板，可以下载或另存为 PNG。', 'Images cannot go on the clipboard here; download it or save it as a PNG instead.'));
+  };
+  try {
+    if (!navigator.clipboard || typeof navigator.clipboard.write !== 'function' || typeof ClipboardItem === 'undefined') throw new Error('no clipboard');
+    let settled = false;
+    const timer = setTimeout(function () { if (!settled) { settled = true; fallback(); } }, 6000);
+    navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]).then(function () {
+      if (settled) return; settled = true; clearTimeout(timer);
+      toast(T('已复制图表图片，可直接粘贴', 'Chart image copied — paste it anywhere'));
+    }, function () { if (settled) return; settled = true; clearTimeout(timer); fallback(); });
+  } catch (e) { fallback(); }
+}
+async function downloadChartPng() {
+  if (!chartReady()) return;
+  try {
+    const blob = await renderChartPng();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = chartFileName();
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    toast(T('已生成 ' + a.download + '，正在下载', 'Downloading ' + a.download));
+  } catch (e) {
+    toast(T('生成图片失败：', 'Could not make the image: ') + (e && e.message ? e.message : String(e)));
+  }
+}
+function openChartSave(prefill) {
+  if (state.mode !== 'edit' || !chartReady()) return;
+  openModal(T('把图表保存为 PNG', 'Save the chart as PNG'), T('保存到这个 CSV 所在的文件夹。', 'Saved in the same folder as this CSV.'),
+    prefill || chartFileName(), T('保存', 'Save'), function (name) { saveChartPng(name); }, withPng);
+}
+function nextName(name) {
+  const m = name.match(/^(.*?)(?:-(\d+))?(\.[A-Za-z0-9]+)$/);
+  if (!m) return name + '-2';
+  return m[1] + '-' + (m[2] ? Number(m[2]) + 1 : 2) + m[3];
+}
+// The modal's OK press is the save press: writeBegin is the first await.
+async function saveChartPng(name) {
+  if (state.mode !== 'edit' || state.savingPng) return;
+  state.savingPng = true;
+  let w;
+  try {
+    w = await space.artifact.writeBegin();           // first await: the press is checked here
+  } catch (err) {
+    state.savingPng = false;
+    reportPngError(err, name);
+    return;
+  }
+  try {
+    const blob = await renderChartPng();
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    const chunkMax = Math.max(4096, Math.min(Number(w.chunkMax) || 262144, 512 * 1024));
+    for (let off = 0; off < bytes.length; off += chunkMax) {
+      await space.artifact.writeChunk(w.writeId, off, CORE.bytesToBase64(bytes.subarray(off, Math.min(bytes.length, off + chunkMax))));
+    }
+    const res = await space.artifact.commit({ writeId: w.writeId, as: 'newFile', name: name });
+    const saved = (res && res.name) || name;
+    const acts = [];
+    if (typeof space.ui.openFile === 'function') acts.push({ label: T('打开', 'Open'), primary: true, fn: function () {
+      hideBanner();
+      try { const p = space.ui.openFile(saved); if (p && p.catch) p.catch(function () { toast(T('打不开这个文件', 'Could not open the file')); }); } catch (e) {}
+    } });
+    acts.push(closeAction());
+    showBanner(T('图表已保存为 ' + saved + '（在 CSV 旁边）', 'Chart saved as ' + saved + ' (next to the CSV)'), acts, 'info');
+    toast(T('已保存 ' + saved, 'Saved ' + saved));
+  } catch (err) {
+    reportPngError(err, name);
+  } finally {
+    state.savingPng = false;
+  }
+}
+function reportPngError(err, name) {
+  const code = err && err.code;
+  if (code === 'conflict') { toast(T('已有同名文件，换了个名字', 'That name is taken — here is another')); openChartSave(nextName(name)); return; }
+  if (code === 'needs_gesture') {
+    showBanner(T('这次点击已过期，请再点一次「保存」。', 'That press expired — press Save again.'),
+      [{ label: T('保存', 'Save'), primary: true, fn: function () { hideBanner(); saveChartPng(name); } }, closeAction()], 'error');
+    return;
+  }
+  const why = code === 'not_allowed' || code === 'not_open_to_you' || code === 'not_granted' || code === 'refused' || code === 'invalid'
+    ? T('这里不能在文件旁边新建文件（例如资料库里的单个文件）。', 'A new file cannot be created next to this one here (for example a file in the Library).')
+    : saveErrorMessage(err);
+  exportFallbackBanner(why + T('可以改为下载或复制图片。', ' You can download or copy the image instead.'), code !== 'stale_handle' && code !== 'rate_limited');
+}
+function copyChartData() {
+  const data = chartData();
+  if (!data || !data.items.length) return;
+  const c = state.chart;
+  const yName = data.agg === 'count' ? T('行数', 'Rows') : headName(c.y);
+  const lines = [CORE.tsvLine([headName(c.x), yName])].concat(data.items.map(function (it) { return CORE.tsvLine([it.key, CORE.numOut(it.value)]); }));
+  copyText(lines.join('\n')).then(function (ok) {
+    toast(ok ? T('已复制图表数据：' + data.items.length + ' 行', 'Chart data copied: ' + data.items.length + ' rows') : T('复制失败：此环境不允许写剪贴板', 'Copy failed: the clipboard is not available here'));
+  });
+}
+function openChartExportMenu(anchor) {
+  const ok = chartReady();
+  const items = [
+    { label: T('复制为图片', 'Copy as image'), disabled: !ok, fn: copyChartImage }
+  ];
+  if (state.mode === 'edit') items.push({ label: T('保存为 PNG（在 CSV 旁边）…', 'Save as PNG next to the CSV…'), disabled: !ok, fn: function () { openChartSave(); } });
+  items.push({ label: T('下载 PNG', 'Download PNG'), disabled: !ok, fn: downloadChartPng });
+  items.push('-');
+  items.push({ label: T('复制图表数据（TSV）', 'Copy chart data (TSV)'), disabled: !ok, fn: copyChartData });
+  openMenu(items, anchor);
+}
+
 /* ==========================================================================
  * Stats tab
  * ========================================================================== */
@@ -2293,7 +4209,7 @@ function renderStats() {
   if (!state.stats) state.stats = CORE.columnStats(state.header, rows, state.numeric);
   const note = document.createElement('div');
   note.className = 'stats-note';
-  note.textContent = (state.filter.trim()
+  note.textContent = (narrowed()
     ? T('基于筛选后的 ' + rows.length + ' 行（共 ' + state.rows.length + ' 行）', 'From ' + rows.length + ' matching rows (of ' + state.rows.length + ')')
     : T('共 ' + rows.length + ' 行', rows.length + ' rows')) + T(' · 点列名可在表格里按它排序', ' · click a column name to sort the table by it');
   wrap.appendChild(note);
@@ -2366,7 +4282,13 @@ function renderStats() {
 function renderChrome() {
   document.documentElement.lang = state.zh ? 'zh' : 'en';
   $('tab-btn-table').textContent = T('数据', 'Data');
+  $('tab-btn-pivot').textContent = T('透视', 'Pivot');
   $('tab-btn-chart').textContent = T('图表', 'Charts');
+  $('btn-chart-export').innerHTML = '';
+  $('btn-chart-export').appendChild(document.createTextNode(T('导出', 'Export')));
+  const caret2 = document.createElement('span'); caret2.className = 'caret'; caret2.textContent = '▼';
+  $('btn-chart-export').appendChild(caret2);
+  $('btn-chart-export').title = T('复制图片、保存或下载 PNG', 'Copy the image, save or download a PNG');
   $('tab-btn-stats').textContent = T('统计', 'Stats');
   $('filter').placeholder = T('搜索…（/）', 'Search… (/)');
   $('filter').setAttribute('aria-label', T('搜索', 'Search'));
@@ -2445,6 +4367,8 @@ function updateChrome() {
   $('btn-addrow').disabled = state.saving || !state.header.length;
   $('btn-undo').disabled = state.saving || !state.undo.length;
   $('btn-md').disabled = !state.header.length;
+  $('pv-md').disabled = !state.header.length;
+  $('pv-copy').disabled = !state.header.length;
 
   const empty = state.header.length === 0 && !state.loading;
   document.body.classList.toggle('is-empty', empty);
@@ -2454,13 +4378,14 @@ function updateChrome() {
 function setTab(tab) {
   state.tab = tab;
   closeMenu();
-  for (const id of ['table', 'chart', 'stats']) {
+  for (const id of ['table', 'pivot', 'chart', 'stats']) {
     $('pane-' + id).hidden = id !== tab;
     $('tab-btn-' + id).classList.toggle('active', id === tab);
     $('tab-btn-' + id).setAttribute('aria-selected', id === tab ? 'true' : 'false');
   }
   if (!state.header.length) return;
   if (tab === 'table') renderTable();
+  else if (tab === 'pivot') renderPivot();
   else if (tab === 'chart') { rebuildChartControls(); drawChart(); }
   else renderStats();
 }
@@ -2468,6 +4393,7 @@ function setTab(tab) {
 function renderAll() {
   renderChrome();
   updateChrome();
+  renderFilterBar();
   if (state.header.length) setTab(state.tab);
   else { $('thead').textContent = ''; $('tbody').textContent = ''; }
 }
@@ -2480,7 +4406,8 @@ async function markdownToComposer() {
   const rows = state.viewIdx.slice(0, MD_CAP).map(function (i) { return state.rows[i]; });
   const md = CORE.markdownTable(state.header, rows, state.vcols, MD_CAP);
   const cut = state.viewIdx.length > MD_CAP;
-  const head = T('表格 ' + baseName(), 'Table ' + baseName()) + (cut ? T('（前 ' + MD_CAP + ' / ' + state.viewIdx.length + ' 行）', ' (first ' + MD_CAP + ' of ' + state.viewIdx.length + ' rows)') : '') + ':\n\n';
+  const nn = narrowNote(state.viewIdx.length);
+  const head = T('表格 ' + baseName(), 'Table ' + baseName()) + (cut ? T('（前 ' + MD_CAP + ' / ' + state.viewIdx.length + ' 行）', ' (first ' + MD_CAP + ' of ' + state.viewIdx.length + ' rows)') : '') + (nn ? '\n' + nn : '') + ':\n\n';
   try {
     if (typeof space.ui.fillComposer !== 'function') throw new Error(T('这个版本的 Mira 不支持', 'not supported by this Mira'));
     await space.ui.fillComposer(head + md + '\n', { mode: 'append' });
@@ -2569,6 +4496,37 @@ function wire() {
   $('btn-cols').addEventListener('click', function (e) { e.stopPropagation(); if (!$('menu').hidden && menuAnchor === 'cols') { closeMenu(); return; } menuAnchor = 'cols'; openColumnsMenu($('btn-cols')); });
   $('btn-more-menu').addEventListener('click', function (e) { e.stopPropagation(); if (!$('menu').hidden && menuAnchor === 'more') { closeMenu(); return; } menuAnchor = 'more'; openMoreMenu($('btn-more-menu')); });
 
+  $('btn-filter').addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (!$('menu').hidden && menuAnchor === 'filter') { closeMenu(); return; }
+    menuAnchor = 'filter';
+    openFilterEditor(null, $('btn-filter'));
+  });
+  $('thead').addEventListener('contextmenu', onHeadContext);
+  $('pv-r1').addEventListener('change', function () {
+    const pv = state.pivot, c = Number(this.value);
+    if (pv.rows[1] === c) pv.rows[1] = -1;
+    if (pv.col === c) pv.col = -1;
+    pv.rows[0] = c;
+    pivotChanged();
+  });
+  $('pv-r2').addEventListener('change', function () {
+    const pv = state.pivot, c = Number(this.value);
+    if (pv.col === c) pv.col = -1;
+    pv.rows[1] = c;
+    pivotChanged();
+  });
+  $('pv-col').addEventListener('change', function () {
+    state.pivot.col = Number(this.value);
+    if (state.pivot.sort.by === 'value') state.pivot.sort = { by: 'label', dir: 1 };
+    pivotChanged();
+  });
+  $('pv-copy').addEventListener('click', function (e) { e.stopPropagation(); if (!$('menu').hidden && menuAnchor === 'pvcopy') { closeMenu(); return; } menuAnchor = 'pvcopy'; openPivotCopyMenu($('pv-copy')); });
+  $('pv-md').addEventListener('click', pivotToComposer);
+  $('pv-wrap').addEventListener('dblclick', function (e) { if (e.target.closest('td')) { e.preventDefault(); pivotDrill(e.target); } });
+  $('pv-wrap').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches && e.target.matches('td.lab[tabindex]')) { e.preventDefault(); pivotDrill(e.target); } });
+  $('btn-chart-export').addEventListener('click', function (e) { e.stopPropagation(); if (!$('menu').hidden && menuAnchor === 'export') { closeMenu(); return; } menuAnchor = 'export'; openChartExportMenu($('btn-chart-export')); });
+
   $('chart-type').addEventListener('change', function () {
     state.chart.type = this.value;
     $('ctl-top').style.display = state.chart.type === 'line' ? 'none' : '';
@@ -2598,7 +4556,8 @@ function wire() {
   $('modal').addEventListener('mousedown', function (ev) { if (ev.target === $('modal')) closeModal(); });
 
   document.addEventListener('mousedown', function (e) {
-    if (!$('menu').hidden && !e.target.closest('#menu') && !e.target.closest('#btn-cols') && !e.target.closest('#btn-more-menu')) closeMenu();
+    if (!$('menu').hidden && !e.target.closest('#menu') && !e.target.closest('#btn-cols') && !e.target.closest('#btn-more-menu') &&
+        !e.target.closest('#btn-filter') && !e.target.closest('#pv-copy') && !e.target.closest('#btn-chart-export') && !e.target.closest('[data-anchor]')) closeMenu();
   });
   document.addEventListener('keydown', function (e) {
     const mod = e.ctrlKey || e.metaKey;
@@ -2629,7 +4588,7 @@ function wire() {
     onGridKey(e);
   });
   window.addEventListener('resize', function () {
-    closeMenu();
+    if (!$('menu').classList.contains('fpanel')) closeMenu(); // a phone keyboard resizes the page while typing a filter
     if (state.tab !== 'chart') return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(drawChart, 120);
@@ -2637,7 +4596,7 @@ function wire() {
 }
 let resizeTimer = 0;
 let menuAnchor = '';
-function closeMenuIfFloating() { if (!$('menu').hidden && Date.now() - menuOpenedAt > 150) closeMenu(); }
+function closeMenuIfFloating() { if (!$('menu').hidden && !$('menu').classList.contains('fpanel') && Date.now() - menuOpenedAt > 150) closeMenu(); }
 
 /* ==========================================================================
  * Boot

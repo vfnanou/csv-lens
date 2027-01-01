@@ -1,14 +1,15 @@
 {
   "name": "csv-lens",
-  "version": "0.2.0",
-  "description": "Open CSV/TSV files as a sortable, searchable table with column statistics and charts; edit cells, rows and columns with undo, keyboard navigation and copy/export, and save versions.",
+  "version": "0.3.0",
+  "description": "Open CSV/TSV files as a sortable, searchable table with pivot tables, column condition filters, column statistics and charts you can export as PNG; edit cells, rows and columns with undo, keyboard navigation and copy/export, and save versions.",
   "extensions": {
     "pro.mira": {
       "apiVersion": 1,
       "displayName": "CSV Lens",
       "displayNameZh": "表格透视",
-      "descriptionZh": "把 CSV/TSV 打开成可排序、可搜索的表格：列统计、柱状/折线/环形图；键盘在单元格间移动、复制单元格/整行，改单元格、增删行列并可撤销，保存版本或导出当前视图；识别 GBK/UTF-16，一键转 Markdown 填进输入框。",
+      "descriptionZh": "把 CSV/TSV 打开成可排序、可搜索的表格：透视表（1–2 级行分组、按列拆分，求和/计数/平均/最值/去重计数，小计与总计，可复制或填进输入框）、按列条件筛选（且/或，按文件名记住）、列统计、柱状/折线/环形图并可导出 PNG；键盘在单元格间移动、复制，改单元格、增删行列并可撤销，保存版本或导出当前视图；识别 GBK/UTF-16。",
       "category": "data",
+      "engines": ">=0.0.931",
       "permissions": [
         "artifact:read",
         "artifact:write"
